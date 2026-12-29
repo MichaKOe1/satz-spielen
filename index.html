@@ -5,7 +5,7 @@
   App, Programmcode, Texte, Logo und Gestaltung.
   Lizenz: Kostenlose Nutzung erlaubt. Weitergabe nur unverändert und mit diesem Hinweis. Verkauf und Veröffentlichung unter anderem Namen sind nicht erlaubt.
   Nutzung auf eigene Gefahr – ohne Gewähr.
-  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), 0.7 (29.12.2026, Balken verdeckt nichts mehr), 0.8 (29.12.2026, 14/1 „Tisch ist leer“, Begegnungen übertragen, Hauptbildschirm, Spielberichte drucken), entwickelt von E. Weidle (BV Q-Club e.V.)
+  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), 0.7 (29.12.2026, Balken verdeckt nichts mehr), 0.8 (29.12.2026, 14/1 „Tisch ist leer“, Begegnungen übertragen, Hauptbildschirm, Spielberichte drucken), 0.9 (29.12.2026, 14/1 zählt nur bis zum Ausspielziel), entwickelt von E. Weidle (BV Q-Club e.V.)
   ================================================================
 -->
 <html lang="de" data-urheber="E. Weidle">
@@ -2650,7 +2650,7 @@ var qrcode = function() {
 <script>
 /* © 2026 E. Weidle – „Lass uns einen Satz spielen“. Urheber: E. Weidle (BV Q-Club e.V.). Weitergabe nur unverändert mit diesem Hinweis. */
 var URHEBER='© 2026 E. Weidle – Lass uns einen Satz spielen';
-var APP_VERSION='0.8', APP_DATE='29.12.2026';
+var APP_VERSION='0.9', APP_DATE='29.12.2026';
 var K_SU='satz-setup-v1', K_M='satz-match-v1', K_N='satz-names-v1', K_C='satz-cfg-v1';
 var KEEP_DAYS=90;   /* Namen, die 3 Monate nicht benutzt wurden, verschwinden automatisch */
 
@@ -2899,14 +2899,15 @@ function rerack(rest){   /* rest = 1: eine Kugel liegt noch · rest = 0: Tisch i
   snap();M.cur+=got;M.table=15;M.open=false;saveM();render();
   toast((rest?'14':'Alle 15')+' neu aufbauen: '+got+' Kugeln für '+esc(pn(M.active))+' gezählt (Serie bisher '+M.cur+').',undo14);}
 function openW(){W={step:1,rest:M.table};drawW();$('#dlg').hidden=false;}
-function wSunk(){return M.cur+(M.table-W.rest);}
+function wRaw(){return M.cur+(M.table-W.rest);}
+function wSunk(){return Math.min(wRaw(),M.target-M.sc[M.active]);}   /* gezählt wird nur bis zum Ausspielziel */
 function drawW(){var p=M.active,b='';
   if(W.step===1){
     b='<div class="steps">Schritt 1 von 2</div><h3>Wie viele Kugeln liegen noch auf dem Tisch?</h3><div class="hint">Nur Objektkugeln zählen, ohne weiße Kugel.</div><div class="numgrid">';
     for(var i=0;i<=M.table;i++)b+='<button type="button" class="'+(W.rest===i?'on':'')+'" data-act="wRest" data-v="'+i+'">'+i+'</button>';
     var s=wSunk();
-    b+='</div><div class="calc">'+esc(pn(p))+' hat in dieser Aufnahme <b>'+s+'</b> Kugel'+(s===1?'':'n')+' gesenkt → Stand <b>'+(M.sc[p]+s)+'</b></div>';
-    if(M.sc[p]+s>=M.target)b+='<div class="warnbox" style="background:#e7f1ec;color:var(--felt);border-color:#9cc9ad">🏆 Damit ist das Ausspielziel '+M.target+' erreicht.</div>';
+    b+='</div><div class="calc">'+esc(pn(p))+' hat in dieser Aufnahme <b>'+wRaw()+'</b> Kugel'+(wRaw()===1?'':'n')+' gesenkt → Stand <b>'+(M.sc[p]+s)+'</b></div>';
+    if(M.sc[p]+s>=M.target)b+='<div class="warnbox" style="background:#e7f1ec;color:var(--felt);border-color:#9cc9ad">🏆 Damit ist das Ausspielziel '+M.target+' erreicht.'+(wRaw()>s?' Weitere Kugeln zählen nicht mehr.':'')+'</div>';
     else if(W.rest<=1&&M.table>1)b+='<div class="warnbox">Spielt '+esc(pn(p))+' weiter? Dann „Abbrechen“ und „'+(W.rest?'1 Kugel liegt noch':'Tisch ist leer')+'“ antippen.</div>';
     b+='<div class="dlgnav"><button type="button" class="b3d gray" data-act="dlgClose">Abbrechen</button><button type="button" class="b3d" data-act="wNext">Weiter ▶</button></div>';
   }else if(W.step===2){
