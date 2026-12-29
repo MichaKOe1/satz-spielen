@@ -5,7 +5,7 @@
   App, Programmcode, Texte, Logo und Gestaltung.
   Lizenz: Kostenlose Nutzung erlaubt. Weitergabe nur unverändert und mit diesem Hinweis. Verkauf und Veröffentlichung unter anderem Namen sind nicht erlaubt.
   Nutzung auf eigene Gefahr – ohne Gewähr.
-  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), entwickelt von E. Weidle (BV Q-Club e.V.)
+  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), entwickelt von E. Weidle (BV Q-Club e.V.)
   ================================================================
 -->
 <html lang="de" data-urheber="E. Weidle">
@@ -106,10 +106,10 @@ h2{font-size:15px;margin:0 0 8px;color:var(--mute);text-transform:uppercase;lett
 .half.brk{border-color:var(--gold);box-shadow:0 0 0 4px rgba(196,154,44,.45)}
 .half.lock{filter:saturate(.6)}
 .half .nmrow{display:flex;align-items:center;gap:8px;max-width:100%}
-.half .pname{font-size:clamp(32px,5.4vw,68px);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.half .pname{font-size:max(32px,min(5.4vw,68px));font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pen2{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);border-radius:10px;font-size:24px;padding:6px 12px;color:#fff;flex:none}
-.half .score{font-size:clamp(110px,23vw,300px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:4px 0;text-shadow:0 4px 10px rgba(0,0,0,.25)}
-.badge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#111;-webkit-text-fill-color:#111;font-weight:700;border-radius:999px;padding:4px 14px;font-size:clamp(14px,1.9vw,20px)}
+.half .score{font-size:max(110px,min(23vw,300px));font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:4px 0;text-shadow:0 4px 10px rgba(0,0,0,.25)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#111;-webkit-text-fill-color:#111;font-weight:700;border-radius:999px;padding:4px 14px;font-size:max(14px,min(1.9vw,20px))}
 .badge.hill{background:#fff;color:var(--warn);-webkit-text-fill-color:var(--warn)}
 .half .tapnote{font-size:14px;opacity:.75;margin-top:8px}
 .hist{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;min-height:56px}
@@ -127,22 +127,22 @@ h2{font-size:15px;margin:0 0 8px;color:var(--mute);text-transform:uppercase;lett
 .p14.pb{background:linear-gradient(180deg,#3d66ab,var(--pb))}
 .p14.act{opacity:1;border-color:var(--gold);box-shadow:0 0 0 4px rgba(196,154,44,.45)}
 .p14 .nmrow{display:flex;align-items:center;gap:8px}
-.p14 .pname{font-size:clamp(28px,4.4vw,54px);font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.p14 .sc{font-size:clamp(70px,12vw,150px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.p14 .pname{font-size:max(28px,min(4.4vw,54px));font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p14 .sc{font-size:max(70px,min(12vw,150px));font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .p14 .sc small{font-size:.3em;font-weight:600;opacity:.75}
 .p14 .stats{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;opacity:.95}
 .p14 .stats b{font-size:18px}
 .p14 .atbl{position:absolute;right:12px;bottom:10px;font-weight:700}
 .fw{display:inline-block;background:#fff;color:var(--warn);-webkit-text-fill-color:var(--warn);border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px;margin-top:4px}
 .mid14{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;justify-content:center}
-.mid14 .who{font-size:clamp(22px,3vw,32px);font-weight:700}
+.mid14 .who{font-size:max(22px,min(3vw,32px));font-weight:700}
 .mid14 .who span{color:var(--felt)}
 .mid14 .tbl{font-size:18px;color:var(--mute)}
 .mid14 .tbl b{font-size:26px;color:var(--ink)}
-.bigend{font-size:clamp(26px,3.6vw,38px) !important;padding:20px 40px !important;min-width:min(520px,100%)}
+.bigend{font-size:max(26px,min(3.6vw,38px)) !important;padding:20px 40px !important;min-width:min(520px,100%)}
 
 /* Dialoge */
-.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.dlg{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
 .dlg[hidden]{display:none}
 .dlgbox{background:#fff;border-radius:16px;padding:18px 20px;width:min(640px,100%);max-height:calc(100vh - 28px);overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.35);-webkit-overflow-scrolling:touch}
 .dlgbox h3{margin:0 0 10px;font-size:22px;color:var(--felt)}
@@ -182,14 +182,61 @@ table.bogen td.n{text-align:left}
 .end{max-width:900px;width:100%;margin:0 auto}
 .winner{text-align:center;border:3px solid var(--gold);border-radius:18px;background:#fff;padding:18px}
 .winner .cup{font-size:54px;line-height:1}
-.winner .wn{font-size:clamp(30px,5vw,52px);font-weight:800;color:var(--felt)}
-.winner .res{font-size:clamp(40px,8vw,90px);font-weight:800;font-variant-numeric:tabular-nums}
+.winner .wn{font-size:max(30px,min(5vw,52px));font-weight:800;color:var(--felt)}
+.winner .res{font-size:max(40px,min(8vw,90px));font-weight:800;font-variant-numeric:tabular-nums}
 
 #toast{position:fixed;left:50%;top:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font-size:20px;font-weight:600;display:flex;gap:14px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:60;max-width:calc(100% - 24px)}
 #toast[hidden]{display:none}
 #toast button{border:0;border-radius:10px;background:var(--gold);color:#111;-webkit-text-fill-color:#111;font-weight:700;padding:10px 16px;font-size:18px;white-space:nowrap}
 
+/* Balken unten: Service rufen / Speisekarte */
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--felt-d);box-shadow:0 -2px 8px rgba(0,0,0,.25);padding:8px 12px;display:flex;height:80px;align-items:stretch}
+#bar[hidden]{display:none}
+#bar>*{margin:0 4px}
+#bar .b3d{flex:1 1 0;min-width:0;font-size:22px;padding:6px 14px;margin-bottom:3px;border-color:rgba(255,255,255,.35)}
+#bar .b3d.small{flex:0 0 auto;font-size:18px}
+body.hasbar{padding-bottom:80px}
+.svc{flex:1 1 0;min-width:0;border-radius:12px;color:#fff;-webkit-text-fill-color:#fff;font-weight:700;font-size:22px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 10px;overflow:hidden}
+.svc small{font-size:14px;font-weight:600}
+.svc.ruf{background:#b84a00}
+.svc.kommt{background:#1b7f3b;cursor:pointer}
+.svc.err{background:#a32020}
+.blink{-webkit-animation:svcblink 1.2s ease-in-out infinite;animation:svcblink 1.2s ease-in-out infinite}
+@-webkit-keyframes svcblink{0%,100%{background-color:#a84300;box-shadow:inset 0 0 0 3px transparent}50%{background-color:#d05a00;box-shadow:inset 0 0 0 3px #ffd9a8}}
+@keyframes svcblink{0%,100%{background-color:#a84300;box-shadow:inset 0 0 0 3px transparent}50%{background-color:#d05a00;box-shadow:inset 0 0 0 3px #ffd9a8}}
+#menu{position:fixed;top:0;left:0;right:0;bottom:80px;z-index:40;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+#menu[hidden]{display:none}
+#menu iframe{display:block;border:0;width:100%;height:100%}
+
+/* Tresen */
+.tres{max-width:1000px;width:100%;margin:0 auto}
+.tcard{border-radius:18px;color:#fff;-webkit-text-fill-color:#fff;padding:16px 20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.tcard.ruf{background:#b84a00}.tcard.ok{background:#1b7f3b}
+.tcard .tt{font-size:36px;font-weight:800;line-height:1.15}
+.tcard .tw{font-size:17px;font-weight:600}
+.tcard .b3d{font-size:22px;padding:18px 24px;margin-left:16px;flex:none;border-color:#fff}
+.tempty{text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:60px 20px;font-size:26px;font-weight:700;color:var(--felt)}
+.tempty .hint{font-weight:400;margin-top:8px}
+.tsnd{display:block;width:100%;margin-bottom:14px;font-size:20px}
+.warnbox.big{font-size:20px;padding:14px 16px;margin:0 0 14px}
+
+/* Ältere iPads (iOS 12 bis 14.4) kennen keine Abstände („gap“) in Flex-Reihen */
+.nogap .top>*+*{margin-left:14px}
+.nogap .ttl .sub>*{margin-right:10px}
+.nogap .dbdot>*+*,.nogap .badge>*+*{margin-left:5px}
+.nogap .row>*,.nogap .dlgnav>*,.nogap .ctrl>*{margin:4px 5px}
+.nogap .seg>*,.nogap .sugg>*{margin:4px}
+.nogap .hist>*{margin:3px}
+.nogap .info>*{margin:2px 5px}
+.nogap .p14 .stats>*{margin-right:14px}
+.nogap .disc>*{margin-bottom:6px}
+.nogap .pbtn>*+*,.nogap #toast>*+*{margin-left:12px}
+.nogap .nmrow>*+*,.nogap .nlist .it>*+*{margin-left:8px}
+.nogap .game>*+*,.nogap .mid14>*+*{margin-top:10px}
+
 @media (max-width:760px){
+  #bar .b3d,.svc{font-size:16px}#bar .b3d.small{font-size:14px;padding:6px 8px}.svc small{font-size:12px}
+  .tcard{display:block}.tcard .b3d{margin:12px 0 0;width:100%}
   .discs{grid-template-columns:repeat(2,1fr)}
   .players,.b14{grid-template-columns:1fr}
   .numgrid{grid-template-columns:repeat(4,1fr)}
@@ -207,6 +254,8 @@ table.bogen td.n{text-align:left}
 </header>
 <main id="view"></main>
 <footer class="copy">© 2026 E. Weidle · „Lass uns einen Satz spielen“ · Kostenlose Nutzung auf eigene Gefahr – ohne Gewähr.</footer>
+<div id="menu" hidden></div>
+<div id="bar" hidden></div>
 <div id="dlg" class="dlg" hidden><div class="dlgbox" id="dlgbox"></div></div>
 <div id="toast" hidden></div>
 
@@ -2513,7 +2562,7 @@ var qrcode = function() {
 <script>
 /* © 2026 E. Weidle – „Lass uns einen Satz spielen“. Urheber: E. Weidle (BV Q-Club e.V.). Weitergabe nur unverändert mit diesem Hinweis. */
 var URHEBER='© 2026 E. Weidle – Lass uns einen Satz spielen';
-var APP_VERSION='0.5', APP_DATE='18.12.2026';
+var APP_VERSION='0.6', APP_DATE='29.12.2026';
 var K_SU='satz-setup-v1', K_M='satz-match-v1', K_N='satz-names-v1', K_C='satz-cfg-v1';
 var KEEP_DAYS=90;   /* Namen, die 3 Monate nicht benutzt wurden, verschwinden automatisch */
 
@@ -2536,8 +2585,12 @@ function ball(n,col,stripe){var id='bc'+(++uid);
   '<circle r="4.8" fill="#fbfaf5"/><text y="2.2" text-anchor="middle" font-size="'+(String(n).length>1?5.4:6.4)+'" font-weight="700" font-family="Arial,Helvetica,sans-serif" fill="#111">'+n+'</text><circle r="10.4" fill="url(#'+id+'g)"/><circle r="10.4" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".6"/></svg>';}
 var DISCBALL={'8':function(){return ball(8,'#151515');},'9':function(){return ball(9,'#f2c21b',1);},'10':function(){return ball(10,'#1f4fa8',1);},'14':function(){return ball(14,'#1d7a3e',1);}};
 
+/* Ältere iPads: prüfen, ob Flex-Abstände unterstützt werden */
+(function(){var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';d.appendChild(document.createElement('div'));d.appendChild(document.createElement('div'));document.body.appendChild(d);
+  if(d.scrollHeight!==1)document.documentElement.classList.add('nogap');document.body.removeChild(d);})();
+
 /* ---------- Gespeicherter Zustand ---------- */
-var CFG=Object.assign({table:'',db:'',key:'',page:'',pinHash:''},ld(K_C,{}));
+var CFG=Object.assign({table:'',db:'',key:'',page:'',pinHash:'',role:'tisch',svc:false,menu:false,menuUrl:''},ld(K_C,{}));
 function saveCfg(){sv(K_C,CFG);}
 var SU=Object.assign({disc:'9',a:'',b:'',race:{'8':5,'9':5,'10':5,'14':75},brk:'wechsel',first:'A'},ld(K_SU,{}));
 function saveSU(){sv(K_SU,SU);}
@@ -2548,15 +2601,16 @@ function saveNames(){sv(K_N,NAMES);}
 var view=M?(M.done?'end':'game'):'setup';
 
 /* Einrichtungs-Link (#db=…&k=…) übernehmen */
-(function(){var h=location.hash;if(!/(db|t)=/.test(h))return;
+(function(){var h=location.hash;if(!/[#&](db|t|r)=/.test(h))return;
   var p={};h.replace(/^#/,'').split('&').forEach(function(x){var i=x.indexOf('=');if(i>0)p[x.slice(0,i)]=decodeURIComponent(x.slice(i+1));});
   /* Der Link bleibt in der Adresse stehen, damit auch die App vom Home-Bildschirm
      (eigener Speicher auf dem iPad) eingerichtet startet. Übernommen wird er nur,
      wenn er neu ist – spätere Änderungen im Betreiber-Bereich bleiben so erhalten. */
   if(CFG.applied===h)return;
-  if(p.t){CFG.table=String(p.t).slice(0,4);}
+  if(p.t){CFG.table=String(p.t).slice(0,4);CFG.role='tisch';}
+  if(p.r==='service')CFG.role='tresen';
   if(p.db&&p.k){CFG.db=p.db;CFG.key=p.k;}
-  if(p.t||(p.db&&p.k)){CFG.applied=h;saveCfg();setTimeout(function(){toast('Tablet eingerichtet'+(p.t?' als Tisch '+esc(CFG.table):'')+(p.db?' – gemeinsame Namensliste ist verbunden.':'.'));},400);}
+  if(p.t||p.r||(p.db&&p.k)){CFG.applied=h;saveCfg();setTimeout(function(){toast('Tablet eingerichtet'+(p.r==='service'?' als „Service“':p.t?' als Tisch '+esc(CFG.table):'')+(p.db?' – gemeinsame Namensliste ist verbunden.':'.'));},400);}
 })();
 
 /* ---------- Gemeinsame Namensliste (Firebase Realtime Database, per REST) ---------- */
@@ -2566,11 +2620,11 @@ function dbOn(){return !!(CFG.db&&CFG.key);}
    Die Vorsilbe „satz_“ hält die Daten getrennt von den Turnierdaten. */
 function dbUrl(p){return CFG.db.replace(/\/+$/,'')+'/t/satz_'+CFG.key+(p?'/'+p:'')+'.json';}
 function dbReq(method,p,body){return fetch(dbUrl(p),{method:method,headers:body!==undefined?{'Content-Type':'application/json'}:{},body:body!==undefined?JSON.stringify(body):undefined,cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
-function setDb(s){dbState=s;showSub();}
+function setDb(s){dbState=s;if(typeof TR!=='undefined'&&TR)showSub();}
 function dbStart(){
   if(ES){try{ES.close();}catch(e){}ES=null;}
   if(!dbOn()){setDb('off');return;}
-  dbPull(true);
+  dbPull(true);pullOpts(true);svcTick();
   try{ES=new EventSource(dbUrl('names'));
     var hit=function(){setDb('ok');clearTimeout(pullT);pullT=setTimeout(function(){dbPull(false);},400);};
     ES.addEventListener('put',hit);ES.addEventListener('patch',hit);
@@ -2597,8 +2651,9 @@ function nameList(q){q=cleanName(q).toLowerCase();
 
 /* ---------- Kopfzeile ---------- */
 function showSub(){
-  var t=[];if(CFG.table)t.push('<b>Tisch '+esc(CFG.table)+'</b>');
-  if(M&&view!=='setup')t.push(esc(DISC[M.disc])+(M.disc==='14'?' · bis '+M.target:' · Ausspielziel '+M.race));
+  var t=[];if(isTresen())t.push('<b>Service</b>');else if(CFG.table)t.push('<b>Tisch '+esc(CFG.table)+'</b>');
+  if(M&&view!=='setup'&&!isTresen())t.push(esc(DISC[M.disc])+(M.disc==='14'?' · bis '+M.target:' · Ausspielziel '+M.race));
+  if(isTresen()){if(dbOn())t.push(TR.ok===false?'<span class="dbdot err"><i></i>keine Verbindung</span>':TR.ok?'<span class="dbdot ok"><i></i>verbunden</span>':'<span class="dbdot"><i></i>verbinde …</span>');$('#sub').innerHTML=t.join(' · ');return;}
   var d=dbOn()?(dbState==='ok'?'<span class="dbdot ok"><i></i>Namensliste verbunden</span>':dbState==='err'?'<span class="dbdot err"><i></i>Namensliste offline</span>':'<span class="dbdot"><i></i>verbinde …</span>'):'';
   if(d)t.push(d);
   $('#sub').innerHTML=t.join(' · ');
@@ -2710,7 +2765,7 @@ function winRack(p){
   if(locked||M.done)return;
   M.racks.push(p);checkDone();saveM();
   var s=rackScore();
-  locked=true;setTimeout(function(){locked=false;if(view==='game'&&M&&M.disc!=='14')renderRack();},1300);
+  locked=true;setTimeout(function(){locked=false;if(view==='game'&&M&&M.disc!=='14'&&!isTresen())renderRack();},1300);
   toast('Spiel '+M.racks.length+' für '+esc(pn(p))+' → '+s.A+' : '+s.B,function(){if(!M||!M.racks.length)return;M.racks.pop();checkDone();saveM();view='game';render();toast('Zurückgenommen – Stand '+rackScore().A+' : '+rackScore().B);});
   if(M.done)view='end';render();
 }
@@ -2840,19 +2895,26 @@ function openAdmin(){getPin().then(function(h){
   var i1=$('#p1');i1.addEventListener('keydown',function(e){if(e.key==='Enter'){var b=$('[data-act=pinChk]');if(b)b.click();}});
 });}
 function pageBase(){return (CFG.page||location.href).replace(/[?#].*$/,'');}
-function setupLink(t){var q=[];if(dbOn())q.push('db='+encodeURIComponent(CFG.db),'k='+CFG.key);if(t)q.push('t='+encodeURIComponent(t));return pageBase()+(q.length?'#'+q.join('&'):'');}
+function setupLink(t){var q=[];if(dbOn())q.push('db='+encodeURIComponent(CFG.db),'k='+CFG.key);if(t==='Service')q.push('r=service');else if(t)q.push('t='+encodeURIComponent(t));return pageBase()+(q.length?'#'+q.join('&'):'');}
 function qrImg(txt){try{var q=qrcode(0,'M');q.addData(txt);q.make();return q.createDataURL(6,12);}catch(e){return '';}}
 var qrTable='1';
 function qrHtml(){var lk=setupLink(qrTable),img=qrImg(lk),h='';
-  h+='<div style="text-align:center">'+(img?'<img src="'+img+'" alt="QR-Code Tisch '+esc(qrTable)+'" style="width:240px;height:240px;image-rendering:pixelated;border:1px solid var(--line);border-radius:8px"><div style="font-weight:700;color:var(--felt);margin-top:4px">Tisch '+esc(qrTable)+'</div>':'')+'</div>'+
+  h+='<div style="text-align:center">'+(img?'<img src="'+img+'" alt="QR-Code '+esc(qrTable==='Service'?qrTable:'Tisch '+qrTable)+'" style="width:240px;height:240px;image-rendering:pixelated;border:1px solid var(--line);border-radius:8px"><div style="font-weight:700;color:var(--felt);margin-top:4px">'+esc(qrTable==='Service'?qrTable:'Tisch '+qrTable)+'</div>':'')+'</div>'+
     (/^https:\/\/claude\.ai|claudeusercontent|claude\.site/.test(pageBase())&&!CFG.page?'<div class="warnbox">Bitte oben die Adresse der App eintragen – die claude.ai-Adresse funktioniert auf den Tablets nicht.</div>':'')+
-    '<label class="fld"><span>Link für Tisch '+esc(qrTable)+'</span><textarea id="aLink" rows="2" readonly>'+esc(lk)+'</textarea></label>';
+    '<label class="fld"><span>Link für '+esc(qrTable==='Service'?qrTable:'Tisch '+qrTable)+'</span><textarea id="aLink" rows="2" readonly>'+esc(lk)+'</textarea></label>';
   return h;}
 
 function renderAdmin(){adminOpen=true;
   var L=nameList('');
   var h='<h3>⚙ Betreiber-Bereich</h3>';
-  h+='<div class="sec" style="border:0;margin:0;padding:0"><h4>Dieses Tablet</h4><label class="fld"><span>Tischnummer (wird oben angezeigt)</span><input id="aTable" type="text" inputmode="numeric" value="'+esc(CFG.table)+'" placeholder="z. B. 3"></label></div>';
+  h+='<div class="sec" style="border:0;margin:0;padding:0"><h4>Dieses Tablet</h4><div class="seg"><button type="button" class="segb txt'+(isTresen()?'':' on')+'" data-act="aRole" data-v="tisch">🎱 Steht am Tisch</button><button type="button" class="segb txt'+(isTresen()?' on':'')+'" data-act="aRole" data-v="tresen">🔔 Service-Tablet</button></div>'+
+    (isTresen()?'<div class="hint" style="margin-top:6px">Zeigt die Service-Rufe aller Tische. Bildschirm-Sperre am iPad auf „Nie“ stellen und das Ladekabel anschließen.</div>':'<label class="fld"><span>Tischnummer (wird oben angezeigt)</span><input id="aTable" type="text" inputmode="numeric" value="'+esc(CFG.table)+'" placeholder="z. B. 3"></label>')+'</div>';
+  var sw=function(k,t){return '<button type="button" class="segb txt'+(CFG[k]?' on':'')+'" data-act="aOpt" data-v="'+k+'">'+t+'<small>'+(CFG[k]?'✔ eingeschaltet':'ausgeschaltet')+'</small></button>';};
+  h+='<div class="sec"><h4>Tasten unten am Tisch</h4><div class="hint">'+(dbOn()?'Gilt für alle Tablets mit demselben Hallen-Schlüssel (übernommen innerhalb 1 Minute).':'Gilt ohne Datenbank nur für dieses Tablet.')+'</div><div class="seg" style="margin-top:6px">'+sw('svc','🔔 Service rufen')+sw('menu','🍽 Speisekarte')+'</div>'+
+    (CFG.svc&&!dbOn()?'<div class="warnbox">„Service rufen“ braucht die gemeinsame Datenbank (unten eintragen).</div>':'')+
+    (CFG.svc&&!isTresen()&&!CFG.table?'<div class="warnbox">„Service rufen“ erscheint erst, wenn oben eine Tischnummer steht.</div>':'')+
+    (CFG.menu&&!CFG.menuUrl?'<div class="warnbox">Bitte die Adresse der Speisekarte eintragen, sonst bleibt die Taste ausgeblendet.</div>':'')+
+    '<label class="fld"><span>Adresse der Speisekarte</span><input id="aMenu" type="text" autocapitalize="off" autocorrect="off" value="'+esc(CFG.menuUrl)+'" placeholder="https://…github.io/speisekarte/"></label></div>';
   h+='<div class="sec"><h4>Gespeicherte Namen ('+L.length+')</h4><div class="hint">Namen, die '+KEEP_DAYS/30+' Monate nicht benutzt wurden, verschwinden automatisch.</div><div class="nlist" style="margin-top:6px">';
   h+=L.length?L.map(function(x){var id=nameId(x.n);
     if(adminEdit===id)return '<div class="it"><input id="aEditIn" type="text" maxlength="30" value="'+esc(x.n)+'" style="flex:1;font-size:16px;padding:7px 8px;border:1px solid var(--felt);border-radius:8px"><button type="button" class="ib" style="background:var(--felt);color:#fff" data-act="aEditOk" data-id="'+id+'">✔</button><button type="button" class="ib" data-act="aEditNo">✕</button></div>';
@@ -2863,7 +2925,7 @@ function renderAdmin(){adminOpen=true;
     '<label class="fld"><span>Hallen-Schlüssel (für alle Tablets gleich)</span><input id="aKey" type="text" value="'+esc(CFG.key)+'"></label>'+
     '<div class="row"><button type="button" class="btn" data-act="aNewKey">Neuen Schlüssel erzeugen</button><span class="hint">Status: '+(dbOn()?(dbState==='ok'?'✅ verbunden':'⚠ keine Verbindung'):'nicht eingerichtet')+'</span></div>';
   h+='<div class="hint" style="margin-top:10px">Die App nutzt denselben Datenbank-Bereich wie „Billard-Turnier“ – meist ist keine Änderung der Regeln nötig. Nur wenn der Status „keine Verbindung“ bleibt (oder bei einer neuen Datenbank), diese Regel eintragen:</div><label class="fld"><textarea rows="2" readonly>"t": { "$k": { ".read": true, ".write": true } }</textarea></label></div>';
-  var tb=[];for(var ti=1;ti<=12;ti++)tb.push(String(ti));
+  var tb=[];for(var ti=1;ti<=12;ti++)tb.push(String(ti));tb.push('Service');
   h+='<div class="sec"><h4>Tablets einrichten per QR-Code</h4><div class="hint">Tisch wählen, QR-Code mit der Kamera des Tablets scannen (oder den Link per AirDrop schicken) – danach kennt das Tablet seine Tischnummer'+(dbOn()?' und die gemeinsame Namensliste':'')+'. Anschließend in Safari „Teilen → Zum Home-Bildschirm“.</div>'+
     '<label class="fld"><span>Adresse der App (z. B. auf GitHub, dort wo auch „Billard-Turnier“ liegt)</span><input id="aPage" type="text" value="'+esc(CFG.page)+'" placeholder="https://…github.io/…"></label>'+
     '<div class="seg" style="margin:8px 0">'+tb.map(function(t){return '<button type="button" class="segb'+(qrTable===t?' on':'')+'" style="min-width:48px;min-height:44px;font-size:17px" data-act="aQr" data-v="'+t+'">'+t+'</button>';}).join('')+'</div>';
@@ -2873,12 +2935,13 @@ function renderAdmin(){adminOpen=true;
   $('#dlgbox').innerHTML=h;$('#dlg').hidden=false;
 }
 function readAdminFields(){var t=$('#aTable');if(t)CFG.table=t.value.trim().slice(0,4);
+  var mu=$('#aMenu');if(mu){var ma=menuAddr(mu.value);if(mu.value.trim()&&!ma)toast('Die Adresse der Speisekarte muss mit https:// beginnen.');else if(ma!==CFG.menuUrl){CFG.menuUrl=ma;saveCfg();pushOpts();}}
   var db=$('#aDb'),k=$('#aKey'),pg=$('#aPage');
   if(db){var v=db.value.trim().replace(/\/+$/,'');if(v&&!/^https?:\/\//i.test(v))v='https://'+v;
     if(v&&!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(v)){toast('Das ist keine Firebase-Adresse.');v=CFG.db;}
     var ch=v!==CFG.db||(k&&k.value.trim()!==CFG.key);CFG.db=v;if(k)CFG.key=k.value.trim().replace(/[^A-Za-z0-9_-]/g,'');
     if(pg)CFG.page=pg.value.trim();saveCfg();if(ch)dbStart();}
-  saveCfg();showSub();}
+  saveCfg();showSub();drawBar();}
 function newKey(){var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',a=new Uint8Array(20);crypto.getRandomValues(a);return Array.from(a,function(x){return c[x%c.length];}).join('');}
 
 /* Logo lange drücken */
@@ -2891,11 +2954,158 @@ function newKey(){var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz234567
 })();
 
 /* =====================================================================
+   Service-Ruf und Speisekarte  ·  © 2026 E. Weidle
+   Ablage: …/calls/<Tisch> = {t:Tisch, id:Kennung, ts:Serverzeit, s:'ruf'|'kommt'}
+           …/tresen        = letztes Lebenszeichen des Tresen-Tablets (Serverzeit)
+           …/opts          = Tasten ein/aus und Adresse der Speisekarte (für alle Tablets)
+   ===================================================================== */
+var K_CALL='satz-call-v1', K_DEL='satz-calldel-v1';
+var CALL_WAIT=10000, CALL_SHOW=120000, BEAT=30000, BEAT_MAX=100000;
+function isTresen(){return CFG.role==='tresen';}
+function svcReady(){return !!(CFG.svc&&dbOn()&&CFG.table&&!isTresen());}
+function menuReady(){return !!(CFG.menu&&CFG.menuUrl&&!isTresen());}
+function callKey(t){return 'T'+encodeURIComponent(String(t)).replace(/[^A-Za-z0-9]/g,'_');}
+function dbTry(m,p,b){return Promise.race([dbReq(m,p,b),new Promise(function(_,no){setTimeout(function(){no(new Error('Zeit'));},8000);})]);}
+/* Schreibzugriffe nacheinander, damit ein Abbruch nie vom eigenen Ruf überholt wird */
+var svcQ=Promise.resolve();
+function svcWrite(f){var p=svcQ.then(f);svcQ=p.catch(function(){});return p;}
+
+/* Gemeinsame Einstellungen */
+function optNow(){return {svc:!!CFG.svc,menu:!!CFG.menu,menuUrl:CFG.menuUrl||''};}
+function pushOpts(){if(dbOn())dbTry('PUT','opts',optNow()).catch(function(){toast('Einstellung nur auf diesem Tablet gespeichert – keine Verbindung.');});}
+function pullOpts(first){if(!dbOn()||(adminOpen&&!first))return;
+  dbTry('GET','opts').then(function(o){
+    if(!o){if(first&&(CFG.svc||CFG.menu||CFG.menuUrl))pushOpts();return;}
+    if(adminOpen&&!first)return;
+    CFG.svc=!!o.svc;CFG.menu=!!o.menu;CFG.menuUrl=menuAddr(o.menuUrl);saveCfg();drawBar();if(adminOpen)renderAdmin();
+  }).catch(function(){});}
+/* Adresse prüfen; ein GitHub-Projektlink wird in die Adresse der fertigen Seite umgewandelt */
+function menuAddr(v){v=String(v||'').trim();if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;
+  var g=/^https?:\/\/(?:www\.)?github\.com\/([\w-]+)\/([\w.-]+)/i.exec(v);if(g)v='https://'+g[1].toLowerCase()+'.github.io/'+g[2].replace(/\.git$/,'')+'/';
+  return /^https:\/\/[^\s"'<>]+$/i.test(v)?v:'';}
+
+/* ---------- Tisch: Service rufen ---------- */
+var CALL=ld(K_CALL,null), pollBusy=false, lastPoll=0, callAt=0;
+function saveCall(){sv(K_CALL,CALL);drawBar();}
+function callStart(){if(CALL||!svcReady())return;callAt=Date.now();
+  CALL={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:CFG.table,k:callKey(CFG.table),ph:'warte',until:Date.now()+CALL_WAIT};saveCall();}
+function callSend(){var c=CALL;c.ph='sendet';saveCall();
+  svcWrite(function(){
+    if(CALL!==c)return;                       /* inzwischen abgebrochen */
+    sv(K_DEL,null);
+    return dbTry('PUT','calls/'+c.k,{t:c.t,id:c.id,s:'ruf',ts:{'.sv':'timestamp'}}).then(function(){
+      if(CALL!==c)return;c.ph='gerufen';c.sent=Date.now();c.fail=0;saveCall();lastPoll=0;});
+  }).catch(function(){if(CALL===c){c.ph='fehler';saveCall();}});}
+function callEnd(msg){var c=CALL;if(!c)return;CALL=null;saveCall();
+  if(c.ph!=='warte'){sv(K_DEL,c.k);callDelete();}
+  if(msg)toast(msg);}
+var delBusy=false;
+function callDelete(){var k=ld(K_DEL,null);if(!k||delBusy||!dbOn())return;delBusy=true;
+  svcWrite(function(){if(ld(K_DEL,null)!==k)return;return dbTry('DELETE','calls/'+k).then(function(){if(ld(K_DEL,null)===k)sv(K_DEL,null);});})
+    .catch(function(){}).then(function(){delBusy=false;});}
+function callPoll(){var c=CALL;if(pollBusy||!c)return;pollBusy=true;lastPoll=Date.now();
+  Promise.all([dbTry('GET','calls/'+c.k),dbTry('GET','tresen')]).then(function(r){
+    if(CALL!==c)return;var x=r[0],was=c.ph+c.off;
+    c.fail=0;
+    if(!x||x.id!==c.id){CALL=null;saveCall();return;}
+    if(x.s==='kommt'){c.ph='kommt';c.off=false;c.until=Date.now()+CALL_SHOW;}
+    else{c.off=!r[1]||(x.ts+(Date.now()-c.sent))-r[1]>BEAT_MAX;}   /* meldet sich das Tresen-Tablet noch? */
+    if(was!==c.ph+c.off)saveCall();else sv(K_CALL,CALL);
+  }).catch(function(){if(CALL===c){c.fail=(c.fail||0)+1;if(c.fail===3)c.off=true;saveCall();}})
+    .then(function(){pollBusy=false;});}
+function svcTick(){
+  if(isTresen()){tresTick();return;}
+  var now=Date.now();
+  if(CALL){
+    if(CALL.ph==='warte'){if(now>CALL.until+60000){CALL=null;saveCall();}else if(now>=CALL.until)callSend();}
+    else if(CALL.ph==='gerufen'){if(now-lastPoll>3000)callPoll();}
+    else if(CALL.ph==='kommt'&&now>=CALL.until)callEnd();
+  }else if(now-lastPoll>15000){lastPoll=now;callDelete();}
+  var n=$('#cdown');if(n&&CALL)n.textContent=Math.max(0,Math.ceil((CALL.until-now)/1000));
+}
+if(CALL&&CALL.ph==='sendet')CALL.ph='fehler';
+
+/* ---------- Balken ---------- */
+var barSig=null;
+function drawBar(){
+  var s=svcReady()||!!(CALL&&!isTresen()),m=menuReady(),open=!$('#menu').hidden,h='';
+  if(open&&!m){menuClose();return;}
+  if(s){var c=CALL,x='<button type="button" class="b3d gray small" data-act="svcStop">✕ Abbrechen</button>';
+    if(!c)h+='<button type="button" class="b3d gold" data-act="svcCall">🔔 Service rufen</button>';
+    else if(c.ph==='warte')h+='<div class="svc ruf blink" role="status"><span>🔔 Service wird informiert …</span><small>Versehentlich gedrückt? Noch <span id="cdown">'+Math.max(0,Math.ceil((c.until-Date.now())/1000))+'</span> Sek.</small></div>'+x;
+    else if(c.ph==='fehler')h+='<div class="svc err" role="status"><span>Service nicht erreichbar</span><small>Bitte am Tresen melden</small></div><button type="button" class="b3d gold small" data-act="svcAgain">↻ Nochmal</button><button type="button" class="b3d gray small" data-act="svcStop">✕ Schließen</button>';
+    else if(c.ph==='kommt')h+='<div class="svc kommt" role="status" data-act="svcOk"><span>✔ Service kommt</span><small>Antippen zum Ausblenden</small></div>';
+    else if(c.off)h+='<div class="svc err" role="status"><span>Service antwortet nicht</span><small>Bitte am Tresen melden</small></div>'+x;
+    else if(c.ph==='sendet')h+='<div class="svc ruf blink" role="status"><span>🔔 Service wird informiert …</span></div>'+x;
+    else h+='<div class="svc ruf blink" role="status"><span>🔔 Service wurde informiert</span></div>'+x;}
+  if(m)h+=open?'<button type="button" class="b3d orange" data-act="menuClose">✕ Speisekarte schließen</button>':'<button type="button" class="b3d" data-act="menuOpen">🍽 Speisekarte anzeigen</button>';
+  var sig=h.replace(/<span id="cdown">\d+/,'');
+  if(sig===barSig)return;barSig=sig;
+  var b=$('#bar');b.innerHTML=h;b.hidden=!h;document.body.classList.toggle('hasbar',!!h);
+}
+
+/* ---------- Speisekarte: liegt über dem Spiel, das darunter weiterläuft ---------- */
+function menuOpen(){if(!menuReady())return;var f=document.createElement('iframe');f.title='Speisekarte';f.src=CFG.menuUrl;
+  var m=$('#menu');m.innerHTML='';m.appendChild(f);m.hidden=false;document.body.style.overflow='hidden';drawBar();}
+function menuClose(){var m=$('#menu');m.hidden=true;m.innerHTML='';document.body.style.overflow='';drawBar();}
+
+/* ---------- Tresen ---------- */
+var TR={calls:{},ok:null,off:0,done:{},es:null,url:'',last:0,beat:0,ring:0,seen:{},busy:false}, trSig='';
+function tresStop(){if(TR.es){try{TR.es.close();}catch(e){}TR.es=null;}TR.url='';TR.calls={};TR.done={};TR.ok=null;TR.last=0;TR.beat=0;trSig='';}
+function tresTick(){var now=Date.now();
+  if(!dbOn()){renderTresen();return;}
+  var u=dbUrl('calls');
+  if(TR.url!==u){tresStop();TR.url=u;}
+  if(!TR.es||TR.es.readyState===2){if(now-(TR.esT||0)>5000){TR.esT=now;try{TR.es=new EventSource(u);var hit=function(){TR.last=0;};TR.es.addEventListener('put',hit);TR.es.addEventListener('patch',hit);TR.es.onerror=function(){};}catch(e){}}}
+  if(now-TR.beat>=BEAT){TR.beat=now;
+    dbTry('PUT','tresen',{'.sv':'timestamp'}).then(function(){return dbTry('GET','tresen');}).then(function(v){if(typeof v==='number')TR.off=v-Date.now();}).catch(function(){TR.beat=Date.now()-BEAT+5000;});}
+  if(now-TR.last>=8000&&!TR.busy){TR.last=now;TR.busy=true;
+    dbTry('GET','calls').then(function(c){TR.calls=c||{};TR.ok=true;}).catch(function(){TR.ok=false;}).then(function(){TR.busy=false;showSub();renderTresen();ring();});}
+  renderTresen();ring();
+}
+function openCalls(){return Object.keys(TR.calls).map(function(k){var x=TR.calls[k]||{};return {k:k,t:x.t,id:x.id,s:x.s,ts:x.ts||0};})
+  .filter(function(x){return x.t&&x.id&&x.s==='ruf'&&!TR.done[x.id];}).sort(function(a,b){return a.ts-b.ts;});}
+function renderTresen(){if(!isTresen())return;
+  var now=Date.now(),L=openCalls(),h='<div class="tres">';
+  Object.keys(TR.done).forEach(function(id){if(now-TR.done[id].at>10000&&!TR.done[id].wait)TR.done[id].hide=true;});
+  if(!dbOn())h+='<div class="warnbox big">Noch keine Datenbank eingetragen. Bitte im Betreiber-Bereich (Logo 2 Sekunden drücken) denselben Zugang wie an den Tischen eintragen.</div>';
+  else if(!CFG.svc)h+='<div class="warnbox big">Die Taste „Service rufen“ ist im Betreiber-Bereich noch ausgeschaltet.</div>';
+  if(TR.ok===false)h+='<div class="warnbox big">⚠ Keine Verbindung – neue Rufe kommen gerade nicht an. Bitte WLAN prüfen.</div>';
+  if(!sndOn())h+='<button type="button" class="b3d gold tsnd" data-act="sndOn">🔇 Ton ist aus – hier tippen zum Einschalten</button>';
+  L.forEach(function(x){var mi=Math.max(0,Math.floor((now+TR.off-x.ts)/60000));
+    h+='<div class="tcard ruf blink"><div><div class="tt">🔔 Service an Tisch '+esc(x.t)+'</div><div class="tw">'+(mi<1?'gerade eben':'wartet seit '+mi+' Min.')+'</div></div><button type="button" class="b3d" data-act="trOk" data-k="'+esc(x.k)+'" data-id="'+esc(x.id)+'">✔ Bestätigen</button></div>';});
+  Object.keys(TR.done).forEach(function(id){var d=TR.done[id];if(!d.hide)h+='<div class="tcard ok"><div><div class="tt">✔ Service kommt zu Tisch '+esc(d.t)+'</div><div class="tw">bestätigt</div></div></div>';});
+  if(dbOn()&&!L.length)h+='<div class="tempty">Kein offener Ruf<div class="hint">Diese Anzeige geöffnet und den Bildschirm eingeschaltet lassen.</div></div>';
+  h+='</div>';if(h===trSig)return;trSig=h;$('#view').innerHTML=h;}
+function tresOk(k,id){var x=TR.calls[k];if(!x||x.id!==id||TR.done[id])return;
+  TR.done[id]={t:x.t,at:Date.now(),wait:true};renderTresen();
+  dbTry('GET','calls/'+k).then(function(y){
+    if(!y||y.id!==id){delete TR.done[id];delete TR.calls[k];toast('Tisch '+esc(x.t)+' hat den Ruf abgebrochen.');return;}
+    return dbTry('PATCH','calls/'+k,{s:'kommt'}).then(function(){if(TR.done[id]){TR.done[id].wait=false;TR.done[id].at=Date.now();}if(TR.calls[k]&&TR.calls[k].id===id)TR.calls[k].s='kommt';});
+  }).catch(function(){delete TR.done[id];toast('Nicht bestätigt – keine Verbindung. Bitte nochmal tippen.');}).then(function(){TR.last=0;renderTresen();});}
+/* Signalton (muss auf iPads einmal durch Antippen freigegeben werden) */
+var AC=null;
+function sndOn(){return !!(AC&&AC.state==='running');}
+function sndUnlock(){if(!isTresen())return;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!AC)AC=new C();
+  if(AC.state!=='running'){var p=AC.resume();if(p&&p.then)p.then(renderTresen,function(){});}}catch(e){}}
+['touchend','click'].forEach(function(ev){document.addEventListener(ev,sndUnlock,true);});
+function gong(){if(!sndOn())return;[[880,0],[660,.28],[880,.56]].forEach(function(n){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+n[1];
+  o.type='sine';o.frequency.value=n[0];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.55);});}
+function ring(){var L=openCalls(),neu=false;if(!L.length)return;
+  L.forEach(function(x){if(!TR.seen[x.id]){TR.seen[x.id]=1;neu=true;}});
+  if(neu||Date.now()-TR.ring>20000){TR.ring=Date.now();gong();}}
+
+/* Tresen-Tablet und Tisch umschalten */
+function setRole(r){if(CFG.role===r)return;if(CALL)callEnd();menuClose();tresStop();CFG.role=r;saveCfg();if(r==='tresen')keepAwake();render();svcTick();}
+setInterval(svcTick,500);setInterval(function(){pullOpts(false);},60000);
+
+/* =====================================================================
    Steuerung
    ===================================================================== */
 function closeDlg(){$('#dlg').hidden=true;$('#dlgbox').innerHTML='';nameCtx=null;W=null;adminOpen=false;adminArm='';adminEdit='';}
 var quitArm=0;
-function render(){showSub();
+function render(){showSub();drawBar();
+  if(isTresen()){trSig='';renderTresen();return;}
   if(view==='setup')renderSetup();
   else if(view==='end')renderEnd();
   else if(M.disc==='14')render14();else renderRack();}
@@ -2909,6 +3119,17 @@ document.addEventListener('click',function(e){
       if(!hasName(n)){M.fresh=M.fresh||[];M.fresh.push(n);}useName(n);
       if(v==='A')M.a=n;else M.b=n;saveM();render();toast('Name geändert: '+esc(n));});return;}
   switch(a){
+  /* Service und Speisekarte */
+  case 'svcCall':callStart();break;
+  case 'svcStop':if(Date.now()-callAt<700)return;var cf=CALL&&CALL.ph==='fehler';callEnd(cf?'':'Service-Ruf abgebrochen.');break;
+  case 'svcAgain':if(CALL&&CALL.ph==='fehler')callSend();break;
+  case 'svcOk':callEnd();break;
+  case 'menuOpen':menuOpen();break;
+  case 'menuClose':menuClose();break;
+  case 'trOk':tresOk(el.dataset.k,el.dataset.id);break;
+  case 'sndOn':sndUnlock();setTimeout(gong,200);break;
+  case 'aRole':readAdminFields();setRole(v);renderAdmin();break;
+  case 'aOpt':readAdminFields();CFG[v]=!CFG[v];saveCfg();pushOpts();drawBar();renderAdmin();break;
   /* Einrichten */
   case 'disc':SU.disc=v;saveSU();render();break;
   case 'pname':openName(v==='a'?'Name Spieler 1':'Name Spieler 2',SU[v],SU[v==='a'?'b':'a'],function(n){SU[v]=n;saveSU();render();});break;
@@ -2968,6 +3189,7 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('change',function(e){if(!adminOpen||!e.target)return;
   if(e.target.id==='aPage'){CFG.page=e.target.value.trim();saveCfg();var b=$('#qrBox');if(b)b.innerHTML=qrHtml();}
+  else if(e.target.id==='aMenu'){readAdminFields();if(CFG.menuUrl)e.target.value=CFG.menuUrl;}
   else if(e.target.id==='aDb'||e.target.id==='aKey'){readAdminFields();renderAdmin();}});
 
 /* =====================================================================
@@ -2984,7 +3206,7 @@ function checkUpdate(){
   }).catch(function(){});}
 function tryUpdate(){
   if(!updVer)return;
-  var busy=(view==='game'&&M&&!M.done)||!$('#dlg').hidden;
+  var busy=(isTresen()?openCalls().length>0:(view==='game'&&M&&!M.done))||!$('#dlg').hidden||!!CALL||!$('#menu').hidden;
   if(busy)return;
   toast('Neue Version '+esc(updVer)+' wird geladen …');
   setTimeout(function(){location.replace(location.href.replace(/[?#].*$/,'')+'?v='+updVer+location.hash);},1500);}
@@ -2993,7 +3215,7 @@ setInterval(tryUpdate,30000);
 
 /* Start */
 purgeNames();if(!CFG.key&&window.crypto&&crypto.getRandomValues){CFG.key=newKey();saveCfg();}
-dbStart();render();if(view==='game')keepAwake();
+dbStart();render();if(view==='game'||isTresen())keepAwake();
 try{console.info(URHEBER+' · Version '+APP_VERSION);}catch(e){}
 </script>
 </body>
