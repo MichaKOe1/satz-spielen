@@ -5,7 +5,7 @@
   App, Programmcode, Texte, Logo und Gestaltung.
   Lizenz: Kostenlose Nutzung erlaubt. Weitergabe nur unverändert und mit diesem Hinweis. Verkauf und Veröffentlichung unter anderem Namen sind nicht erlaubt.
   Nutzung auf eigene Gefahr – ohne Gewähr.
-  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), 0.7 (29.12.2026, Balken verdeckt nichts mehr), 0.8 (29.12.2026, 14/1 „Tisch ist leer“, Begegnungen übertragen, Hauptbildschirm, Spielberichte drucken), 0.9 (29.12.2026, 14/1 zählt nur bis zum Ausspielziel), entwickelt von E. Weidle (BV Q-Club e.V.)
+  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), 0.7 (29.12.2026, Balken verdeckt nichts mehr), 0.8 (29.12.2026, 14/1 „Tisch ist leer“, Begegnungen übertragen, Hauptbildschirm, Spielberichte drucken), 0.9 (29.12.2026, 14/1 zählt nur bis zum Ausspielziel), 0.10 (29.12.2026, Hauptbildschirm als übersichtliche Anzeigetafel), entwickelt von E. Weidle (BV Q-Club e.V.)
   ================================================================
 -->
 <html lang="de" data-urheber="E. Weidle">
@@ -285,24 +285,30 @@ input.lf{flex:1;min-width:200px}
 
 /* Hauptbildschirm */
 #fsBtn{flex:none}#fsBtn[hidden]{display:none}
-body.show{background:#0f2a20}
-body.show main{padding:8px 10px}
-body.show footer.copy{color:#9fbfb0;padding:0 12px 6px}
-.tvgrid{display:grid}
-.tile{background:#fff;border-radius:1.4em;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.tvt{flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 1em;background:#fff;line-height:1}
-.tvt b,.tvt span{font-size:3.4em;padding:.42em 0;white-space:nowrap}
-.tvt b{color:var(--felt)}
-.tvm{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;background:#0f2a20}
-.tvh{color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:.4em;line-height:1.1;border:.7em solid transparent}
-.tvh.pa{background:linear-gradient(180deg,#2a7a59,var(--pa))}.tvh.pb{background:linear-gradient(180deg,#3d66ab,var(--pb))}
-.tvh.act,.tvh.win{border-color:var(--gold)}.tvh.lost{opacity:.6}
-.tvn{font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tvs{font-size:19em;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.tvs.k{font-size:15em}
-.tvi{font-size:2.5em}.tvi:empty{display:none}
-.tvb{height:4.4em;margin-top:.6em}
-.tvb span{display:inline-block;font-size:2.6em;font-weight:700;background:var(--gold);color:#111;border-radius:2em;padding:.2em .9em;white-space:nowrap}
+body.show{background:#0f2a21}
+body.show header{padding:10px 3vw}
+body.show header h1{font-size:28px}body.show .sub{font-size:16px}
+body.show #fsBtn{background:transparent;color:#fff;border:1px solid #8fb8a5;margin-right:12px}
+body.show main{padding:3.2vh 3vw 1.4vh}
+body.show footer.copy{color:#b4cbc0;font-size:13px;padding:0 12px 10px}
+.tvgrid{display:grid;grid-auto-flow:column}
+.tv{background:#19392e;color:#fff;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0;overflow:hidden}
+.tv.tvz{flex-direction:row;align-items:center;flex-wrap:nowrap}
+.tv.tvg{justify-content:flex-start}
+.tvt{display:flex;justify-content:space-between;align-items:baseline;line-height:1.2;white-space:nowrap}
+.tvt b,.tv.tvz>b{font-weight:700}.tvt span,.tv.tvz>span{color:#c4d8ce}
+.tv.tvz>b,.tv.tvz>span{flex:none;white-space:nowrap;line-height:1.2}.tv.tvz>span{text-align:right}
+.tvm{display:flex;align-items:center;min-width:0}.tv.tvz .tvm{flex:1}
+.tvh{flex:1 1 0;min-width:0;box-sizing:border-box;display:flex;flex-direction:column}
+.tvh.pa{align-items:flex-end;text-align:right}.tvh.pb{align-items:flex-start;text-align:left}
+.tv.tvg .tvm{flex:1;margin-top:1.6vh;align-items:stretch;min-height:0}
+.tv.tvg .tvh{align-items:center;text-align:center;justify-content:space-between}
+.tvh.lost,.tvs.lost{opacity:.55}
+.tvn{font-weight:600;line-height:1.14;max-width:100%}
+.tvs{flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tvs.pa{background:#2b7a5a}.tvs.pb{background:#3e65aa}
+.tvi{line-height:1.25;color:#dbe8e1;white-space:nowrap;max-width:100%}
+.tvb{font-weight:700;line-height:1.3;background:#e0b03a;color:#14241d;border-radius:99px;white-space:nowrap;max-width:100%;box-sizing:border-box}
 .tvempty{margin:auto;text-align:center;color:#fff;font-size:44px;font-weight:700}
 .tvempty small{display:block;font-size:20px;font-weight:400;opacity:.8;margin-top:10px}
 
@@ -2650,7 +2656,7 @@ var qrcode = function() {
 <script>
 /* © 2026 E. Weidle – „Lass uns einen Satz spielen“. Urheber: E. Weidle (BV Q-Club e.V.). Weitergabe nur unverändert mit diesem Hinweis. */
 var URHEBER='© 2026 E. Weidle – Lass uns einen Satz spielen';
-var APP_VERSION='0.9', APP_DATE='29.12.2026';
+var APP_VERSION='0.10', APP_DATE='29.12.2026';
 var K_SU='satz-setup-v1', K_M='satz-match-v1', K_N='satz-names-v1', K_C='satz-cfg-v1';
 var KEEP_DAYS=90;   /* Namen, die 3 Monate nicht benutzt wurden, verschwinden automatisch */
 
@@ -3290,22 +3296,50 @@ function lapStop(){[LP.es,LP.es2].forEach(function(e){if(e)try{e.close();}catch(
 
 /* ---------- Hauptbildschirm (#anzeige oder Link r=anzeige): liest nur ---------- */
 function showTick(){liveFetch(renderShow);}
-function nameSize(n,max){var l=String(n||'').length;return (l>15?Math.max(max*15/l,max*.5):max).toFixed(2);}
-function tile(x){
-  var is14=x.d==='14';
-  var side=function(p){var lo=p.toLowerCase(),n=x[lo],act=!x.w&&x.s===p,win=x.w===p;
-    return '<div class="tvh p'+lo+(act?' act':'')+(win?' win':'')+(x.w&&!win?' lost':'')+'"><div class="tvn" style="font-size:'+nameSize(n,5)+'em">'+esc(n)+'</div><div class="tvs'+(is14?' k':'')+'">'+(+x['s'+lo]||0)+'</div>'+
-      '<div class="tvi">'+(is14?'Aufn. <b>'+(+x['i'+lo]||0)+'</b> · HS <b>'+(+x['h'+lo]||0)+'</b> · GD <b>'+esc(x['g'+lo])+'</b>':'')+'</div>'+
-      '<div class="tvb">'+(win?'<span>🏆 Sieger</span>':act?'<span>🎱 '+(is14?'am Tisch'+(+x.c?' · Serie '+(+x.c):''):'stößt an')+'</span>':'')+'</div></div>';};
-  return '<div class="tile"><div class="tvt"><b>'+tisch(x.t)+'</b><span>'+goal(x)+'</span></div><div class="tvm">'+side('A')+side('B')+'</div></div>';}
+/* Maße der Anzeigetafel je Anzahl Partien, bezogen auf eine Kachel w × h; sie wachsen mit dem Bildschirm.
+   tw/th/z = Feld und Ziffern des Spielstands, n = Name, i = 14/1-Werte, m = goldene Markierung, t/g = Tisch/Disziplin */
+var TVL={
+  1:{k:'tvg',w:1504,h:730,tw:0,th:0,z:330,n:84,i:32,m:36,t:44,g:36,px:44,py:26,gap:28},
+  2:{k:'tvk',w:1504,h:343,tw:290,th:236,z:190,n:58,i:24,m:26,t:34,g:28,px:32,py:18,gap:14},
+  3:{k:'tvz',w:1504,h:219,tw:210,th:167,z:132,n:48,i:21,m:23,t:34,g:24,px:30,py:0,gap:12},
+  4:{k:'tvz',w:1504,h:161,tw:170,th:121,z:98,n:42,i:18,m:20,t:30,g:22,px:30,py:0,gap:12},
+  6:{k:'tvk',w:724,h:225,tw:128,th:142,z:92,n:29,i:16,m:18,t:24,g:19,px:22,py:14,gap:10},
+  8:{k:'tvk',w:724,h:161,tw:116,th:98,z:74,n:28,i:15,m:17,t:22,g:18,px:22,py:11,gap:10}};
+function tile(x,m,u){
+  var is14=x.d==='14',q=function(v){return (v*u).toFixed(1)+'px';},fs=function(v){return 'font-size:'+q(v);};
+  var num=function(lo){var z=String(+x['s'+lo]||0),lost=x.w&&x.w!==lo.toUpperCase();
+    return '<div class="tvs p'+lo+(lost?' lost':'')+'" style="'+fs(z.length>2&&m.k!=='tvg'?m.z*.7:m.z)+';border-radius:'+q(m.k==='tvg'?24:14)+';'+(m.k==='tvg'?'align-self:stretch;flex:1;margin:'+q(14)+' 0':'width:'+q(m.tw)+';height:'+q(m.th)+';margin-'+(lo==='a'?'right':'left')+':'+q(m.gap/2))+'">'+z+'</div>';};
+  var side=function(lo){var p=lo.toUpperCase(),win=x.w===p,act=!x.w&&x.s===p,mk=win?'🏆 Sieger':act?(is14?'am Tisch'+(+x.c?' · Serie '+(+x.c):''):'stößt an'):'';
+    var nm='<div class="tvn" style="'+fs(m.n)+'">'+esc(x[lo])+'</div>',
+      info=is14?'<div class="tvi" style="'+fs(m.i)+'">Aufn. '+(+x['i'+lo]||0)+' · HS '+(+x['h'+lo]||0)+' · GD '+esc(x['g'+lo])+'</div>':'',
+      mark=mk?'<div class="tvb" style="'+fs(m.m)+';padding:'+q(m.m*.14)+' '+q(m.m*.8)+';margin-top:'+q(m.m*.25)+'">'+mk+'</div>':'';
+    if(m.k==='tvg')return '<div class="tvh p'+lo+(x.w&&!win?' lost':'')+'" style="margin-'+(lo==='a'?'right':'left')+':'+q(m.gap/2)+'">'+nm+num(lo)+'<div style="height:'+q(104)+';display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:100%">'+info+mark+'</div></div>';
+    return '<div class="tvh p'+lo+(x.w&&!win?' lost':'')+'" style="padding:0 '+q(m.k==='tvk'&&m.w<800?10:16)+'">'+nm+info+mark+'</div>';};
+  var t='<b style="'+fs(m.t)+(m.k==='tvz'?';width:'+q(170):'')+'">'+tisch(x.t)+'</b>',g='<span style="'+fs(m.g)+(m.k==='tvz'?';width:'+q(170):'')+'">'+goal(x)+'</span>',
+    mid='<div class="tvm">'+(m.k==='tvg'?side('a')+side('b'):side('a')+num('a')+num('b')+side('b'))+'</div>';
+  return '<div class="tv '+m.k+'" style="border-radius:'+q(m.w>800?20:16)+';padding:'+q(m.py)+' '+q(m.px)+' '+q(m.py*1.3)+'">'+(m.k==='tvz'?t+mid+g:'<div class="tvt">'+t+g+'</div>'+mid)+'</div>';}
+/* Lange Namen und Angaben passend verkleinern: erst einzeilig, dann mit Umbruch */
+function tvFit(v,m,u){
+  var all=function(c){return Array.prototype.slice.call(v.querySelectorAll(c));};
+  var wide=function(e){return e.scrollWidth>e.clientWidth+1;};
+  var down=function(e,min,ok){var f=parseFloat(e.style.fontSize),lo=f*min;while(!ok()&&f>lo){f=Math.max(lo,f*.95);e.style.fontSize=f.toFixed(1)+'px';}return ok();};
+  all('.tvi,.tvb').forEach(function(e){down(e,.5,function(){return !wide(e);});});
+  all('.tvn').forEach(function(e){var f0=e.style.fontSize,box=e.parentNode,max=(m.k==='tvk'?m.th+6:m.h-14)*u;
+    e.style.whiteSpace='nowrap';if(down(e,.8,function(){return !wide(e);}))return;
+    if(m.k==='tvg'){down(e,.35,function(){return !wide(e);});return;}
+    e.style.whiteSpace='normal';
+    var ok=function(l){return function(){return !wide(e)&&box.offsetHeight<=max&&e.offsetHeight<=parseFloat(e.style.fontSize)*1.14*(l+.2);};},f1=(parseFloat(f0)*.8).toFixed(1)+'px';
+    e.style.fontSize=f1;if(down(e,.8,ok(2)))return;
+    e.style.fontSize=f1;if(!down(e,.5,ok(3)))e.style.overflowWrap='anywhere';});}
 function renderShow(){if(!SHOW)return;
-  var L=liveList().filter(function(x){return shown(x.id);}),v=$('#view'),n=L.length,h='';
+  var L=liveList().filter(function(x){return shown(x.id);}),v=$('#view'),n=L.length,h='',m=null,u=1;
   if(!dbOn())h='<div class="tvempty">Dieser Bildschirm ist noch nicht verbunden.<small>Bitte die Anzeige vom Laptop aus öffnen oder den Link „Anzeige“ aus dem Betreiber-Bereich verwenden.</small></div>';
   else if(!n)h='<div class="tvempty">'+(LP.ok===false?'Keine Verbindung':LP.ok?'Zurzeit keine Begegnung':'Verbinde …')+'<small>'+(LP.ok===false?'Es geht automatisch weiter, sobald das WLAN wieder da ist.':'Ausgewählt wird am Laptop unter „Begegnungen übertragen“.')+'</small></div>';
-  else{var W0=v.clientWidth-20,H0=$('#scroll').clientHeight-$('footer.copy').offsetHeight-16,g=10,best={u:0};
-    for(var c=1;c<=n;c++){var r=Math.ceil(n/c),w=(W0-g*(c-1))/c,hh=(H0-g*(r-1))/r,u=Math.min(w/100,hh/46);if(u>best.u)best={u:u,c:c,h:hh,w:w};}
-    h='<div class="tvgrid" style="font-size:'+best.u.toFixed(2)+'px;grid-template-columns:repeat('+best.c+',1fr);grid-auto-rows:'+Math.floor(best.h)+'px;grid-gap:'+g+'px">'+L.map(tile).join('')+'</div>';}
-  if(h===lpSig)return;lpSig=h;v.innerHTML=h;}
+  else{var cs=getComputedStyle(v),W0=v.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H0=$('#scroll').clientHeight-$('footer.copy').offsetHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    var c=W0<H0||n<5?1:n<13?2:3,rows=Math.ceil(n/c),k=Math.min(1,W0/1504),gy=[0,0,44,36,28][Math.min(rows,4)]*Math.min(1,H0/730),gx=56*k;
+    m=TVL[c>1?(rows<4?6:8):n<5?n:4];var w=(W0-gx*(c-1))/c,hh=Math.floor((H0-gy*(rows-1))/rows);u=Math.min(w/m.w,hh/m.h);
+    h='<div class="tvgrid" style="grid-template-columns:repeat('+c+',minmax(0,1fr));grid-template-rows:repeat('+rows+','+hh+'px);grid-column-gap:'+gx.toFixed(1)+'px;grid-row-gap:'+gy.toFixed(1)+'px">'+L.map(function(x){return tile(x,m,u);}).join('')+'</div>';}
+  if(h===lpSig)return;lpSig=h;v.innerHTML=h;if(m)tvFit(v,m,u);}
 if(SHOW){document.body.classList.add('show');window.addEventListener('resize',function(){renderShow();});
   var fs=$('#fsBtn'),de=document.documentElement;if(de.requestFullscreen){fs.hidden=false;fs.onclick=function(){de.requestFullscreen().catch(function(){});};document.addEventListener('fullscreenchange',function(){fs.hidden=!!document.fullscreenElement;setTimeout(renderShow,100);});}}
 
