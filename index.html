@@ -5,7 +5,7 @@
   App, Programmcode, Texte, Logo und Gestaltung.
   Lizenz: Kostenlose Nutzung erlaubt. Weitergabe nur unverändert und mit diesem Hinweis. Verkauf und Veröffentlichung unter anderem Namen sind nicht erlaubt.
   Nutzung auf eigene Gefahr – ohne Gewähr.
-  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), 0.7 (29.12.2026, Balken verdeckt nichts mehr), entwickelt von E. Weidle (BV Q-Club e.V.)
+  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), 0.7 (29.12.2026, Balken verdeckt nichts mehr), 0.8 (29.12.2026, 14/1 „Tisch ist leer“, Begegnungen übertragen, Hauptbildschirm, Spielberichte drucken), entwickelt von E. Weidle (BV Q-Club e.V.)
   ================================================================
 -->
 <html lang="de" data-urheber="E. Weidle">
@@ -143,6 +143,10 @@ h2{font-size:15px;margin:0 0 8px;color:var(--mute);text-transform:uppercase;lett
 .mid14 .tbl b{font-size:26px;color:var(--ink)}
 .bigend{font-size:max(26px,min(3.6vw,38px)) !important;padding:20px 40px !important;min-width:min(520px,100%)}
 
+.rer{width:min(620px,100%);text-align:center}.rl{font-size:15px;color:var(--mute);margin-bottom:5px}
+.rb{display:grid;grid-template-columns:1fr 1fr;grid-gap:12px}.rb .btn{border:2px solid var(--felt);background:var(--felt-l);padding:8px 10px;line-height:1.2}
+.rb b{display:block;font-size:19px;color:var(--felt)}.rb small{color:var(--mute);font-size:13px}
+
 /* Dialoge */
 .dlg{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
 .dlg[hidden]{display:none}
@@ -261,12 +265,76 @@ table.bogen td.n{text-align:left}
   .ttl h1{font-size:18px}
 }
 @media (orientation:portrait) and (max-width:900px){.board{grid-template-columns:1fr}}
+/* Laptop-Seite */
+.lap{max-width:1100px;width:100%;margin:0 auto}
+.laptabs{margin-bottom:12px}
+.lrow{display:flex;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.lrow>*{margin-right:14px}.lrow>*:last-child{margin-right:0}
+.lrow.on{border-color:var(--felt);background:var(--felt-l)}
+.lrow .cb{flex:none;width:32px;height:32px;border:2px solid var(--mute);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;-webkit-text-fill-color:#fff;background:#fff}
+.lrow.on .cb{background:var(--felt);border-color:var(--felt)}
+.lrow small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.lrow small.st{color:var(--warn)}
+.lrow .lt{flex:0 0 190px;font-weight:700;font-size:18px}
+.lrow .ln{flex:1;min-width:0;font-weight:600;font-size:19px;overflow:hidden;text-overflow:ellipsis}
+.lrow .ls{flex:none;font-weight:800;font-size:26px;font-variant-numeric:tabular-nums;color:var(--felt)}
+.lrow.rep .b3d{padding:8px 14px}
+.lf{font-size:17px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input.lf{flex:1;min-width:200px}
+@media (max-width:760px){.lrow{flex-wrap:wrap}.lrow .lt{flex-basis:120px}}
+
+/* Hauptbildschirm */
+#fsBtn{flex:none}#fsBtn[hidden]{display:none}
+body.show{background:#0f2a20}
+body.show main{padding:8px 10px}
+body.show footer.copy{color:#9fbfb0;padding:0 12px 6px}
+.tvgrid{display:grid}
+.tile{background:#fff;border-radius:1.4em;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.tvt{flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 1em;background:#fff;line-height:1}
+.tvt b,.tvt span{font-size:3.4em;padding:.42em 0;white-space:nowrap}
+.tvt b{color:var(--felt)}
+.tvm{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;background:#0f2a20}
+.tvh{color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:.4em;line-height:1.1;border:.7em solid transparent}
+.tvh.pa{background:linear-gradient(180deg,#2a7a59,var(--pa))}.tvh.pb{background:linear-gradient(180deg,#3d66ab,var(--pb))}
+.tvh.act,.tvh.win{border-color:var(--gold)}.tvh.lost{opacity:.6}
+.tvn{font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tvs{font-size:19em;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.tvs.k{font-size:15em}
+.tvi{font-size:2.5em}.tvi:empty{display:none}
+.tvb{height:4.4em;margin-top:.6em}
+.tvb span{display:inline-block;font-size:2.6em;font-weight:700;background:var(--gold);color:#111;border-radius:2em;padding:.2em .9em;white-space:nowrap}
+.tvempty{margin:auto;text-align:center;color:#fff;font-size:44px;font-weight:700}
+.tvempty small{display:block;font-size:20px;font-weight:400;opacity:.8;margin-top:10px}
+
+/* Spielberichtsbogen */
+.paper{background:#fff;border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.15);width:210mm;max-width:100%;margin:0 auto 20px;padding:12mm;color:#111;font-size:10.5pt;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:4mm}
+.pt{font-size:20pt;font-weight:700;color:var(--felt)}.ps{font-size:12pt}
+.plogo{text-align:center;font-size:8pt;color:#555}.plogo .hlogo{height:13mm;cursor:default}.plogo span{display:block}.plogo .hlogo span{height:100%}
+.pl{font-size:10pt}.paper table{width:100%;border-collapse:collapse}
+.pm{margin-bottom:4mm;table-layout:fixed}.pm td{border:1px solid #9aa;padding:1.2mm 2mm;font-size:8pt;color:#444;vertical-align:top}
+.pm b{display:block;font-size:10.5pt;color:#111;overflow-wrap:anywhere}
+.pl th,.pl td{border:1px solid #9aa;padding:.2mm 1.5mm;text-align:center;font-variant-numeric:tabular-nums}
+.pl th{background:#e7f1ec;font-size:9pt}.pl th.pa{background:var(--pa);color:#fff;font-size:11pt}.pl th.pb{background:var(--pb);color:#fff;font-size:11pt}
+.pl .nr{width:9mm;color:#444}.pl td.s{font-weight:700}.pl .s{border-right:2px solid #456}.pl .n{text-align:left}
+.pl tr{page-break-inside:avoid;break-inside:avoid}
+.pf{margin-top:3mm;page-break-inside:avoid;break-inside:avoid}
+.sig{display:flex;justify-content:space-between;margin-top:9mm}.sig span{width:45%;border-top:1px solid #111;padding-top:1mm;font-size:9pt}
+.pc{text-align:center;font-size:8pt;color:#555;margin-top:4mm}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  header,footer.copy,#bar,#menu,#toast,#dlg,.noprint{display:none!important}
+  html,body{height:auto;overflow:visible;background:#fff}
+  body,#scroll,main{display:block;overflow:visible;padding:0}
+  .lap{max-width:none}.paper{border:0;box-shadow:none;width:auto;padding:0;margin:0}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
     <div class="ttl"><h1>Lass uns einen Satz spielen</h1><div class="sub" id="sub"></div></div>
+    <button type="button" class="btn" id="fsBtn" hidden>⛶ Vollbild</button>
     <div class="hlogo-wrap" id="logo" title="Betreiber: Logo 2 Sekunden gedrückt halten"><div class="hlogo"><span class="hlogo-in"><svg class="hlogo-svg" viewBox="0 10 1516 505" role="img" aria-label="Logo E. Weidle" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logoStreak" gradientUnits="userSpaceOnUse" x1="690" y1="0" x2="1490" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".95"/><stop offset=".7" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity=".08"/></linearGradient></defs><ellipse cx="352" cy="263" rx="336" ry="240" stroke-width="12"/><ellipse cx="352" cy="263" rx="318" ry="224" stroke-width="5" opacity=".6"/><rect x="114" y="156" width="476" height="226" rx="24" stroke-width="5" opacity=".5"/><path d="M190 182 H245 V236 L318 180 L326 252 L268 318 V262 L188 316 Z" fill="currentColor" stroke-width="4"/><path d="M122 355 H278 L430 177 H580" stroke-width="14"/><path d="M415 254 C440 232 462 244 474 251 C490 260 508 262 524 246" stroke-width="11"/><path d="M350 316 C376 296 398 306 414 312 C432 319 456 322 480 306" stroke-width="11"/><g fill="url(#logoStreak)" stroke="none"><path d="M722 58 C828.74 47 1018.5 47 1315 56.5 C1018.5 69 828.74 69 722 58 Z"/><path d="M815 168 C919.94 157 1106.5 157 1398 166.5 C1106.5 179 919.94 179 815 168 Z"/><path d="M878 265 C987.62 254 1182.5 254 1487 263.5 C1182.5 276 987.62 276 878 265 Z"/><path d="M805 368 C909.58 357 1095.5 357 1386 366.5 C1095.5 379 909.58 379 805 368 Z"/><path d="M690 475 C796.56 464 986.0 464 1282 473.5 C986.0 486 796.56 486 690 475 Z"/></g></svg></span></div><span class="appver" id="appver"></span></div>
   </div>
 </header>
@@ -2582,7 +2650,7 @@ var qrcode = function() {
 <script>
 /* © 2026 E. Weidle – „Lass uns einen Satz spielen“. Urheber: E. Weidle (BV Q-Club e.V.). Weitergabe nur unverändert mit diesem Hinweis. */
 var URHEBER='© 2026 E. Weidle – Lass uns einen Satz spielen';
-var APP_VERSION='0.7', APP_DATE='29.12.2026';
+var APP_VERSION='0.8', APP_DATE='29.12.2026';
 var K_SU='satz-setup-v1', K_M='satz-match-v1', K_N='satz-names-v1', K_C='satz-cfg-v1';
 var KEEP_DAYS=90;   /* Namen, die 3 Monate nicht benutzt wurden, verschwinden automatisch */
 
@@ -2615,10 +2683,13 @@ function saveCfg(){sv(K_C,CFG);}
 var SU=Object.assign({disc:'9',a:'',b:'',race:{'8':5,'9':5,'10':5,'14':75},brk:'wechsel',first:'A'},ld(K_SU,{}));
 function saveSU(){sv(K_SU,SU);}
 var M=ld(K_M,null);
-function saveM(){sv(K_M,M);}
+function saveM(){sv(K_M,M);repTrack();}
 var NAMES=ld(K_N,{});
 function saveNames(){sv(K_N,NAMES);}
 var view=M?(M.done?'end':'game'):'setup';
+
+/* Hauptbildschirm: nur an der Adresse erkannt, speichert keine Rolle */
+var SHOW=/^#anzeige|[#&]r=anzeige/.test(location.hash);
 
 /* Einrichtungs-Link (#db=…&k=…) übernehmen */
 (function(){var h=location.hash;if(!/[#&](db|t|r)=/.test(h))return;
@@ -2628,9 +2699,9 @@ var view=M?(M.done?'end':'game'):'setup';
      wenn er neu ist – spätere Änderungen im Betreiber-Bereich bleiben so erhalten. */
   if(CFG.applied===h)return;
   if(p.t){CFG.table=String(p.t).slice(0,4);CFG.role='tisch';}
-  if(p.r==='service')CFG.role='tresen';
+  if(p.r==='service')CFG.role='tresen';if(p.r==='laptop')CFG.role='laptop';
   if(p.db&&p.k){CFG.db=p.db;CFG.key=p.k;}
-  if(p.t||p.r||(p.db&&p.k)){CFG.applied=h;saveCfg();setTimeout(function(){toast('Tablet eingerichtet'+(p.r==='service'?' als „Service“':p.t?' als Tisch '+esc(CFG.table):'')+(p.db?' – gemeinsame Namensliste ist verbunden.':'.'));},400);}
+  if(p.t||p.r||(p.db&&p.k)){CFG.applied=h;saveCfg();if(!SHOW)setTimeout(function(){toast((p.r==='laptop'?'Laptop':'Tablet')+' eingerichtet'+(p.r==='service'?' als „Service“':p.t?' als Tisch '+esc(CFG.table):'')+(p.db?' – gemeinsame Namensliste ist verbunden.':'.'));},400);}
 })();
 
 /* ---------- Gemeinsame Namensliste (Firebase Realtime Database, per REST) ---------- */
@@ -2643,7 +2714,7 @@ function dbReq(method,p,body){return fetch(dbUrl(p),{method:method,headers:body!
 function setDb(s){dbState=s;if(typeof TR!=='undefined'&&TR)showSub();}
 function dbStart(){
   if(ES){try{ES.close();}catch(e){}ES=null;}
-  if(!dbOn()){setDb('off');return;}
+  if(!dbOn()||SHOW){setDb('off');return;}
   dbPull(true);pullOpts(true);svcTick();
   try{ES=new EventSource(dbUrl('names'));
     var hit=function(){setDb('ok');clearTimeout(pullT);pullT=setTimeout(function(){dbPull(false);},400);};
@@ -2671,9 +2742,9 @@ function nameList(q){q=cleanName(q).toLowerCase();
 
 /* ---------- Kopfzeile ---------- */
 function showSub(){
-  var t=[];if(isTresen())t.push('<b>Service</b>');else if(CFG.table)t.push('<b>Tisch '+esc(CFG.table)+'</b>');
-  if(M&&view!=='setup'&&!isTresen())t.push(esc(DISC[M.disc])+(M.disc==='14'?' · bis '+M.target:' · Ausspielziel '+M.race));
-  if(isTresen()){if(dbOn())t.push(TR.ok===false?'<span class="dbdot err"><i></i>keine Verbindung</span>':TR.ok?'<span class="dbdot ok"><i></i>verbunden</span>':'<span class="dbdot"><i></i>verbinde …</span>');$('#sub').innerHTML=t.join(' · ');return;}
+  var t=[];if(SHOW)t.push('<b>Live-Begegnungen</b>');else if(isLap())t.push('<b>Laptop</b>');else if(isTresen())t.push('<b>Service</b>');else if(CFG.table)t.push('<b>Tisch '+esc(CFG.table)+'</b>');
+  if(M&&view!=='setup'&&isTable())t.push(esc(DISC[M.disc])+(M.disc==='14'?' · bis '+M.target:' · Ausspielziel '+M.race));
+  if(SHOW||isLap()||isTresen()){var ok=isTresen()?TR.ok:LP.ok;if(dbOn()&&(SHOW||isTresen()||LP.open))t.push(ok===false?'<span class="dbdot err"><i></i>keine Verbindung</span>':ok?'<span class="dbdot ok"><i></i>verbunden</span>':'<span class="dbdot"><i></i>verbinde …</span>');$('#sub').innerHTML=t.join(' · ');return;}
   var d=dbOn()?(dbState==='ok'?'<span class="dbdot ok"><i></i>Namensliste verbunden</span>':dbState==='err'?'<span class="dbdot err"><i></i>Namensliste offline</span>':'<span class="dbdot"><i></i>verbinde …</span>'):'';
   if(d)t.push(d);
   $('#sub').innerHTML=t.join(' · ');
@@ -2691,7 +2762,7 @@ function toast(msg,undo){var el=$('#toast');clearTimeout(toastT);
 /* ---------- Bildschirm anlassen ---------- */
 var wake=null;
 function keepAwake(){try{if(navigator.wakeLock&&document.visibilityState==='visible'&&!wake)navigator.wakeLock.request('screen').then(function(w){wake=w;w.addEventListener('release',function(){wake=null;});}).catch(function(){});}catch(e){}}
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){keepAwake();if(dbOn()&&dbState!=='ok')dbStart();}});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){keepAwake();if(dbOn()&&!SHOW&&dbState!=='ok')dbStart();}});
 
 /* =====================================================================
    Einrichten
@@ -2728,7 +2799,7 @@ function startMatch(same){
     :{disc:SU.disc,a:SU.a||'Spieler 1',b:SU.b||'Spieler 2',race:+SU.race[SU.disc],target:+SU.race[SU.disc],brk:SU.brk,first:SU.first};
   var fresh=[];
   [base.a,base.b].forEach(function(n){if(/^Spieler [12]$/.test(n))return;if(!hasName(n))fresh.push(n);useName(n);});
-  M={disc:base.disc,a:base.a,b:base.b,first:base.first,start:Date.now(),done:false,fresh:fresh,hist:[]};
+  M={id:newId(),disc:base.disc,a:base.a,b:base.b,first:base.first,start:Date.now(),done:false,fresh:fresh,hist:[]};
   if(base.disc==='14'){M.target=base.target;M.active=base.first;M.table=15;M.cur=0;M.open=true;
     M.sc={A:0,B:0};M.inn={A:0,B:0};M.hs={A:0,B:0};M.fouls={A:0,B:0};M.log=[];}
   else{M.race=base.race;M.brk=base.brk;M.racks=[];}
@@ -2785,7 +2856,7 @@ function winRack(p){
   if(locked||M.done)return;
   M.racks.push(p);checkDone();saveM();
   var s=rackScore();
-  locked=true;setTimeout(function(){locked=false;if(view==='game'&&M&&M.disc!=='14'&&!isTresen())renderRack();},1300);
+  locked=true;setTimeout(function(){locked=false;if(view==='game'&&M&&M.disc!=='14'&&isTable())renderRack();},1300);
   toast('Spiel '+M.racks.length+' für '+esc(pn(p))+' → '+s.A+' : '+s.B,function(){if(!M||!M.racks.length)return;M.racks.pop();checkDone();saveM();view='game';render();toast('Zurückgenommen – Stand '+rackScore().A+' : '+rackScore().B);});
   if(M.done)view='end';render();
 }
@@ -2802,7 +2873,7 @@ function pillDlg(i){var w=M.racks[i];
    ===================================================================== */
 var W=null; /* Eingabe-Assistent */
 function snap(){var c=JSON.parse(JSON.stringify(M));delete c.hist;M.hist.push(JSON.stringify(c));if(M.hist.length>400)M.hist.shift();}
-function undo14(){if(!M.hist.length)return;var h=M.hist,prev=JSON.parse(h.pop());prev.hist=h;M=prev;saveM();view='game';render();toast('Letzte Eingabe zurückgenommen.');}
+function undo14(){if(!M.hist.length)return;var h=M.hist,prev=JSON.parse(h.pop());prev.hist=h;if(!prev.id)prev.id=M.id;M=prev;saveM();view='game';render();toast('Letzte Eingabe zurückgenommen.');}
 function gd(p){return M.inn[p]?dec(M.sc[p]/M.inn[p]):'0,00';}
 function render14(){
   var a=M.active;
@@ -2817,13 +2888,16 @@ function render14(){
      '<div class="tbl">Kugeln auf dem Tisch: <b>'+M.table+'</b>'+(M.cur?' · bisherige Serie: <b>'+M.cur+'</b>':'')+'</div>'+
      '<button type="button" class="b3d bigend" data-act="w14">Aufnahme beendet ▶</button>'+
      '<div class="hint">Erst tippen, wenn '+esc(pn(a))+' den Tisch verlässt (Fehler, Safety, Foul …). Die App fragt dann Schritt für Schritt.</div>'+
-     '<button type="button" class="btn" data-act="rerack">♻ Neu aufbauen – 14 Kugeln gesenkt, '+esc(pn(a))+' spielt weiter</button></div>';
+     '<div class="rer"><div class="rl">♻ Neu aufbauen – '+esc(pn(a))+' spielt weiter:</div><div class="rb"><button type="button" class="btn" data-act="rerack" data-v="1"><b>1 Kugel liegt noch</b><small>die anderen 14 aufbauen</small></button><button type="button" class="btn" data-act="rerack" data-v="0"><b>Tisch ist leer</b><small>alle 15 aufbauen</small></button></div></div></div>';
   h+='<div class="ctrl"><button type="button" class="b3d gray" data-act="undo14"'+(M.hist.length?'':' disabled')+'>↶ Rückgängig</button><button type="button" class="btn" data-act="bogen">📋 Spielbogen</button><button type="button" class="btn" data-act="quit">✕ Begegnung beenden</button></div></div>';
   $('#view').innerHTML=h;
 }
-function rerack(){if(M.table<2){toast('Es liegt nur noch '+M.table+' Kugel – bitte „Aufnahme beendet“ benutzen.');return;}
-  snap();var got=M.table-1;M.cur+=got;M.table=15;M.open=false;saveM();render();
-  toast('Neu aufgebaut: '+got+' Kugeln für '+esc(pn(M.active))+' gezählt (Serie bisher '+M.cur+').',undo14);}
+function rerack(rest){   /* rest = 1: eine Kugel liegt noch · rest = 0: Tisch ist leer */
+  if(rest>=M.table){toast('Es liegt nur noch '+M.table+' Kugel – bitte „Tisch ist leer“ oder „Aufnahme beendet“ benutzen.');return;}
+  var got=M.table-rest;
+  if(M.sc[M.active]+M.cur+got>=M.target){W={rest:rest};commit14('sieg');return;}   /* Ausspielziel erreicht */
+  snap();M.cur+=got;M.table=15;M.open=false;saveM();render();
+  toast((rest?'14':'Alle 15')+' neu aufbauen: '+got+' Kugeln für '+esc(pn(M.active))+' gezählt (Serie bisher '+M.cur+').',undo14);}
 function openW(){W={step:1,rest:M.table};drawW();$('#dlg').hidden=false;}
 function wSunk(){return M.cur+(M.table-W.rest);}
 function drawW(){var p=M.active,b='';
@@ -2833,6 +2907,7 @@ function drawW(){var p=M.active,b='';
     var s=wSunk();
     b+='</div><div class="calc">'+esc(pn(p))+' hat in dieser Aufnahme <b>'+s+'</b> Kugel'+(s===1?'':'n')+' gesenkt → Stand <b>'+(M.sc[p]+s)+'</b></div>';
     if(M.sc[p]+s>=M.target)b+='<div class="warnbox" style="background:#e7f1ec;color:var(--felt);border-color:#9cc9ad">🏆 Damit ist das Ausspielziel '+M.target+' erreicht.</div>';
+    else if(W.rest<=1&&M.table>1)b+='<div class="warnbox">Spielt '+esc(pn(p))+' weiter? Dann „Abbrechen“ und „'+(W.rest?'1 Kugel liegt noch':'Tisch ist leer')+'“ antippen.</div>';
     b+='<div class="dlgnav"><button type="button" class="b3d gray" data-act="dlgClose">Abbrechen</button><button type="button" class="b3d" data-act="wNext">Weiter ▶</button></div>';
   }else if(W.step===2){
     b='<div class="steps">Schritt 2 von 2</div><h3>Wie endete die Aufnahme von '+esc(pn(p))+'?</h3><div class="calc">Gesenkt: <b>'+wSunk()+'</b> · Restkugeln: <b>'+W.rest+'</b></div><div class="endgrid">'+
@@ -2866,11 +2941,11 @@ function commit14(end,foul){
   M.cur=0;M.open=stay;
   if(end==='sieg'||M.sc[p]>=M.target){M.done=true;M.winner=p;M.end=Date.now();}
   else if(!stay)M.active=other(p);
-  if(!msg&&rest<=1&&end!=='anstoss'&&end!=='3foul')msg='Neu aufgebaut (15 Kugeln auf dem Tisch).';
+  if(!msg&&!M.done&&rest<=1&&end!=='anstoss'&&end!=='3foul')msg='Neu aufgebaut (15 Kugeln auf dem Tisch).';
   saveM();
   if(end==='anstoss'){W.step=4;drawW();return;}
   closeDlg();if(M.done)view='end';render();
-  toast((msg?msg+' ':'')+(M.done?'':'Jetzt am Tisch: '+esc(pn(M.active))),undo14);
+  toast((msg?msg+' ':'')+(M.done?'Ausspielziel erreicht.':'Jetzt am Tisch: '+esc(pn(M.active))),undo14);
 }
 function bogenDlg(){
   var E={fehler:'Fehler',safety:'Safety',foul:'Foul',wechsel:'Wechsel','3foul':'3. Foul',anstoss:'Anstoßfoul',sieg:'Sieg'};
@@ -2905,7 +2980,7 @@ function sha(s){s='satz:'+s;
 function getPin(){if(dbOn())return dbReq('GET','pin').then(function(v){if(v){CFG.pinHash=v;saveCfg();}return v||CFG.pinHash||'';}).catch(function(){return CFG.pinHash||'';});return Promise.resolve(CFG.pinHash||'');}
 function setPin(h){CFG.pinHash=h;saveCfg();if(dbOn())dbReq('PUT','pin',h).catch(function(){});}
 var adminOpen=false,adminArm='',adminEdit='';
-function openAdmin(){getPin().then(function(h){
+function openAdmin(){if(SHOW)return;getPin().then(function(h){
   if(!h){$('#dlgbox').innerHTML='<h3>🔒 Betreiber-Code festlegen</h3><p>Mit diesem Code kommt der Betreiber der Billardhalle in die Einstellungen (Namen löschen, Datenbank, Tischnummer). 4 bis 8 Ziffern.</p>'+
       '<label class="fld"><span>Neuer Code</span><input id="p1" class="pin" type="password" inputmode="numeric" maxlength="8"></label><label class="fld"><span>Code wiederholen</span><input id="p2" class="pin" type="password" inputmode="numeric" maxlength="8"></label>'+
       '<div class="dlgnav"><button type="button" class="b3d gray" data-act="dlgClose">Abbrechen</button><button type="button" class="b3d" data-act="pinSet">Festlegen</button></div>';}
@@ -2915,24 +2990,25 @@ function openAdmin(){getPin().then(function(h){
   var i1=$('#p1');i1.addEventListener('keydown',function(e){if(e.key==='Enter'){var b=$('[data-act=pinChk]');if(b)b.click();}});
 });}
 function pageBase(){return (CFG.page||location.href).replace(/[?#].*$/,'');}
-function setupLink(t){var q=[];if(dbOn())q.push('db='+encodeURIComponent(CFG.db),'k='+CFG.key);if(t==='Service')q.push('r=service');else if(t)q.push('t='+encodeURIComponent(t));return pageBase()+(q.length?'#'+q.join('&'):'');}
+function setupLink(t){var q=[];if(dbOn())q.push('db='+encodeURIComponent(CFG.db),'k='+CFG.key);if(t==='Service')q.push('r=service');else if(t==='Laptop'||t==='Anzeige')q.push('r='+t.toLowerCase());else if(t)q.push('t='+encodeURIComponent(t));return pageBase()+(q.length?'#'+q.join('&'):'');}
 function qrImg(txt){try{var q=qrcode(0,'M');q.addData(txt);q.make();return q.createDataURL(6,12);}catch(e){return '';}}
 var qrTable='1';
 function qrHtml(){var lk=setupLink(qrTable),img=qrImg(lk),h='';
-  h+='<div style="text-align:center">'+(img?'<img src="'+img+'" alt="QR-Code '+esc(qrTable==='Service'?qrTable:'Tisch '+qrTable)+'" style="width:240px;height:240px;image-rendering:pixelated;border:1px solid var(--line);border-radius:8px"><div style="font-weight:700;color:var(--felt);margin-top:4px">'+esc(qrTable==='Service'?qrTable:'Tisch '+qrTable)+'</div>':'')+'</div>'+
+  h+='<div style="text-align:center">'+(img?'<img src="'+img+'" alt="QR-Code '+esc(/^\d/.test(qrTable)?'Tisch '+qrTable:qrTable)+'" style="width:240px;height:240px;image-rendering:pixelated;border:1px solid var(--line);border-radius:8px"><div style="font-weight:700;color:var(--felt);margin-top:4px">'+esc(/^\d/.test(qrTable)?'Tisch '+qrTable:qrTable)+'</div>':'')+'</div>'+
     (/^https:\/\/claude\.ai|claudeusercontent|claude\.site/.test(pageBase())&&!CFG.page?'<div class="warnbox">Bitte oben die Adresse der App eintragen – die claude.ai-Adresse funktioniert auf den Tablets nicht.</div>':'')+
-    '<label class="fld"><span>Link für '+esc(qrTable==='Service'?qrTable:'Tisch '+qrTable)+'</span><textarea id="aLink" rows="2" readonly>'+esc(lk)+'</textarea></label>';
+    '<label class="fld"><span>Link für '+esc(/^\d/.test(qrTable)?'Tisch '+qrTable:qrTable)+'</span><textarea id="aLink" rows="2" readonly>'+esc(lk)+'</textarea></label>';
   return h;}
 
 function renderAdmin(){adminOpen=true;
   var L=nameList('');
   var h='<h3>⚙ Betreiber-Bereich</h3>';
-  h+='<div class="sec" style="border:0;margin:0;padding:0"><h4>Dieses Tablet</h4><div class="seg"><button type="button" class="segb txt'+(isTresen()?'':' on')+'" data-act="aRole" data-v="tisch">🎱 Steht am Tisch</button><button type="button" class="segb txt'+(isTresen()?' on':'')+'" data-act="aRole" data-v="tresen">🔔 Service-Tablet</button></div>'+
-    (isTresen()?'<div class="hint" style="margin-top:6px">Zeigt die Service-Rufe aller Tische. Bildschirm-Sperre am iPad auf „Nie“ stellen und das Ladekabel anschließen.</div>':'<label class="fld"><span>Tischnummer (wird oben angezeigt)</span><input id="aTable" type="text" inputmode="numeric" value="'+esc(CFG.table)+'" placeholder="z. B. 3"></label>')+'</div>';
+  h+='<div class="sec" style="border:0;margin:0;padding:0"><h4>Dieses Gerät</h4><div class="seg"><button type="button" class="segb txt'+(isTable()?' on':'')+'" data-act="aRole" data-v="tisch">🎱 Steht am Tisch</button><button type="button" class="segb txt'+(isTresen()?' on':'')+'" data-act="aRole" data-v="tresen">🔔 Service-Tablet</button><button type="button" class="segb txt'+(isLap()?' on':'')+'" data-act="aRole" data-v="laptop">💻 Laptop</button></div>'+
+    (isLap()?'<div class="hint" style="margin-top:6px">Hier werden die Begegnungen für den Hauptbildschirm ausgewählt und die Spielberichte 14/1 gedruckt.</div>':
+    (isTresen()?'<div class="hint" style="margin-top:6px">Zeigt die Service-Rufe aller Tische. Bildschirm-Sperre am iPad auf „Nie“ stellen und das Ladekabel anschließen.</div>':'<label class="fld"><span>Tischnummer (wird oben angezeigt)</span><input id="aTable" type="text" inputmode="numeric" value="'+esc(CFG.table)+'" placeholder="z. B. 3"></label>'))+'</div>';
   var sw=function(k,t){return '<button type="button" class="segb txt'+(CFG[k]?' on':'')+'" data-act="aOpt" data-v="'+k+'">'+t+'<small>'+(CFG[k]?'✔ eingeschaltet':'ausgeschaltet')+'</small></button>';};
   h+='<div class="sec"><h4>Tasten unten am Tisch</h4><div class="hint">'+(dbOn()?'Gilt für alle Tablets mit demselben Hallen-Schlüssel (übernommen innerhalb 1 Minute).':'Gilt ohne Datenbank nur für dieses Tablet.')+'</div><div class="seg" style="margin-top:6px">'+sw('svc','🔔 Service rufen')+sw('menu','🍽 Speisekarte')+'</div>'+
     (CFG.svc&&!dbOn()?'<div class="warnbox">„Service rufen“ braucht die gemeinsame Datenbank (unten eintragen).</div>':'')+
-    (CFG.svc&&!isTresen()&&!CFG.table?'<div class="warnbox">„Service rufen“ erscheint erst, wenn oben eine Tischnummer steht.</div>':'')+
+    (CFG.svc&&isTable()&&!CFG.table?'<div class="warnbox">„Service rufen“ erscheint erst, wenn oben eine Tischnummer steht.</div>':'')+
     (CFG.menu&&!CFG.menuUrl?'<div class="warnbox">Bitte die Adresse der Speisekarte eintragen, sonst bleibt die Taste ausgeblendet.</div>':'')+
     '<label class="fld"><span>Adresse der Speisekarte</span><input id="aMenu" type="text" autocapitalize="off" autocorrect="off" value="'+esc(CFG.menuUrl)+'" placeholder="https://…github.io/speisekarte/"></label></div>';
   h+='<div class="sec"><h4>Gespeicherte Namen ('+L.length+')</h4><div class="hint">Namen, die '+KEEP_DAYS/30+' Monate nicht benutzt wurden, verschwinden automatisch.</div><div class="nlist" style="margin-top:6px">';
@@ -2945,7 +3021,7 @@ function renderAdmin(){adminOpen=true;
     '<label class="fld"><span>Hallen-Schlüssel (für alle Tablets gleich)</span><input id="aKey" type="text" value="'+esc(CFG.key)+'"></label>'+
     '<div class="row"><button type="button" class="btn" data-act="aNewKey">Neuen Schlüssel erzeugen</button><span class="hint">Status: '+(dbOn()?(dbState==='ok'?'✅ verbunden':'⚠ keine Verbindung'):'nicht eingerichtet')+'</span></div>';
   h+='<div class="hint" style="margin-top:10px">Die App nutzt denselben Datenbank-Bereich wie „Billard-Turnier“ – meist ist keine Änderung der Regeln nötig. Nur wenn der Status „keine Verbindung“ bleibt (oder bei einer neuen Datenbank), diese Regel eintragen:</div><label class="fld"><textarea rows="2" readonly>"t": { "$k": { ".read": true, ".write": true } }</textarea></label></div>';
-  var tb=[];for(var ti=1;ti<=12;ti++)tb.push(String(ti));tb.push('Service');
+  var tb=[];for(var ti=1;ti<=12;ti++)tb.push(String(ti));tb.push('Service','Laptop','Anzeige');
   h+='<div class="sec"><h4>Tablets einrichten per QR-Code</h4><div class="hint">Tisch wählen, QR-Code mit der Kamera des Tablets scannen (oder den Link per AirDrop schicken) – danach kennt das Tablet seine Tischnummer'+(dbOn()?' und die gemeinsame Namensliste':'')+'. Anschließend in Safari „Teilen → Zum Home-Bildschirm“.</div>'+
     '<label class="fld"><span>Adresse der App (z. B. auf GitHub, dort wo auch „Billard-Turnier“ liegt)</span><input id="aPage" type="text" value="'+esc(CFG.page)+'" placeholder="https://…github.io/…"></label>'+
     '<div class="seg" style="margin:8px 0">'+tb.map(function(t){return '<button type="button" class="segb'+(qrTable===t?' on':'')+'" style="min-width:48px;min-height:44px;font-size:17px" data-act="aQr" data-v="'+t+'">'+t+'</button>';}).join('')+'</div>';
@@ -2981,9 +3057,9 @@ function newKey(){var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz234567
    ===================================================================== */
 var K_CALL='satz-call-v1', K_DEL='satz-calldel-v1';
 var CALL_WAIT=10000, CALL_SHOW=120000, BEAT=30000, BEAT_MAX=100000;
-function isTresen(){return CFG.role==='tresen';}
-function svcReady(){return !!(CFG.svc&&dbOn()&&CFG.table&&!isTresen());}
-function menuReady(){return !!(CFG.menu&&CFG.menuUrl&&!isTresen());}
+function isTresen(){return !SHOW&&CFG.role==='tresen';}
+function svcReady(){return !!(CFG.svc&&dbOn()&&CFG.table&&isTable());}
+function menuReady(){return !!(CFG.menu&&CFG.menuUrl&&isTable());}
 function callKey(t){return 'T'+encodeURIComponent(String(t)).replace(/[^A-Za-z0-9]/g,'_');}
 function dbTry(m,p,b){return Promise.race([dbReq(m,p,b),new Promise(function(_,no){setTimeout(function(){no(new Error('Zeit'));},8000);})]);}
 /* Schreibzugriffe nacheinander, damit ein Abbruch nie vom eigenen Ruf überholt wird */
@@ -2993,7 +3069,7 @@ function svcWrite(f){var p=svcQ.then(f);svcQ=p.catch(function(){});return p;}
 /* Gemeinsame Einstellungen */
 function optNow(){return {svc:!!CFG.svc,menu:!!CFG.menu,menuUrl:CFG.menuUrl||''};}
 function pushOpts(){if(dbOn())dbTry('PUT','opts',optNow()).catch(function(){toast('Einstellung nur auf diesem Tablet gespeichert – keine Verbindung.');});}
-function pullOpts(first){if(!dbOn()||(adminOpen&&!first))return;
+function pullOpts(first){if(SHOW||!dbOn()||(adminOpen&&!first))return;
   dbTry('GET','opts').then(function(o){
     if(!o){if(first&&(CFG.svc||CFG.menu||CFG.menuUrl))pushOpts();return;}
     if(adminOpen&&!first)return;
@@ -3034,6 +3110,7 @@ function callPoll(){var c=CALL;if(pollBusy||!c)return;pollBusy=true;lastPoll=Dat
   }).catch(function(){if(CALL===c){c.fail=(c.fail||0)+1;if(c.fail===3)c.off=true;saveCall();}})
     .then(function(){pollBusy=false;});}
 function svcTick(){
+  if(SHOW){showTick();return;}if(isLap()){lapTick();return;}
   if(isTresen()){tresTick();return;}
   var now=Date.now();
   if(CALL){
@@ -3048,7 +3125,7 @@ if(CALL&&CALL.ph==='sendet')CALL.ph='fehler';
 /* ---------- Balken ---------- */
 var barSig=null;
 function drawBar(){
-  var s=svcReady()||!!(CALL&&!isTresen()),m=menuReady(),open=!$('#menu').hidden,h='';
+  var s=svcReady()||!!(CALL&&isTable()),m=menuReady(),open=!$('#menu').hidden,h='';
   if(open&&!m){menuClose();return;}
   if(s){var c=CALL,x='<button type="button" class="b3d gray small" data-act="svcStop">✕ Abbrechen</button>';
     if(!c)h+='<button type="button" class="b3d gold" data-act="svcCall">🔔 Service rufen</button>';
@@ -3116,15 +3193,220 @@ function ring(){var L=openCalls(),neu=false;if(!L.length)return;
   if(neu||Date.now()-TR.ring>20000){TR.ring=Date.now();gong();}}
 
 /* Tresen-Tablet und Tisch umschalten */
-function setRole(r){if(CFG.role===r)return;if(CALL)callEnd();menuClose();tresStop();CFG.role=r;saveCfg();if(r==='tresen')keepAwake();render();svcTick();}
+function setRole(r){if(CFG.role===r)return;if(CALL)callEnd();menuClose();tresStop();lapStop();CFG.role=r;saveCfg();if(r==='tresen')keepAwake();render();svcTick();}
 setInterval(svcTick,500);setInterval(function(){pullOpts(false);},60000);
+
+/* =====================================================================
+   Übertragung, Laptop-Seite und Hauptbildschirm (ab 0.8)  ·  © 2026 E. Weidle
+   Ablage: …/live/<Tisch>  = laufende Begegnung (Tablet schreibt, ts = Serverzeit)
+           …/tv            = Auswahl für den Hauptbildschirm {all, sel, off} (Laptop schreibt)
+           …/repx/<Partie> = Kurzeintrag für die Liste der Spielberichte
+           …/rep/<Partie>  = Spielbericht 14/1 mit allen Aufnahmen
+           …/clk           = Hilfswert zum Abgleich mit der Serverzeit
+   ===================================================================== */
+var K_LIVE='satz-live-v1', K_RS='satz-rep-v1', K_RQ='satz-repq-v1', K_DID='satz-dev-v1';
+var LIVE_BEAT=45000, LIVE_STALE=150000, LIVE_GONE=1800000, WIN_SHOW=300000, REP_DAYS=14;
+function isLap(){return !SHOW&&CFG.role==='laptop';}
+function isTable(){return !SHOW&&!isTresen()&&!isLap();}
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+var SRV={off:0,at:0,busy:false};
+function syncClock(){return dbTry('PUT','clk',{'.sv':'timestamp'}).then(function(){return dbTry('GET','clk');}).then(function(v){if(typeof v!=='number')throw new Error('Uhr');SRV.off=v-Date.now();SRV.at=Date.now();});}
+function clockTick(){if(SRV.busy||(SRV.at&&Date.now()-SRV.at<1800000))return;SRV.busy=true;syncClock().catch(function(){}).then(function(){setTimeout(function(){SRV.busy=false;},5000);});}
+function srvNow(){return Date.now()+SRV.off;}
+
+/* ---------- Tisch: laufenden Stand melden ---------- */
+function liveKey(){if(CFG.table)return callKey(CFG.table);var d=ld(K_DID,'');if(!d){d=newId();sv(K_DID,d);}return 'G'+d;}
+function liveBody(){
+  var b={id:M.id,t:CFG.table||'',d:M.disc,a:M.a,b:M.b};
+  if(M.disc==='14'){b.r=M.target;b.sa=M.sc.A;b.sb=M.sc.B;b.s=M.active;b.c=M.cur||0;b.ia=M.inn.A;b.ib=M.inn.B;b.ha=M.hs.A;b.hb=M.hs.B;b.ga=gd('A');b.gb=gd('B');}
+  else{var s=rackScore();b.r=M.race;b.sa=s.A;b.sb=s.B;b.s=M.done?'':breaker(M.racks.length);}
+  if(M.done)b.w=M.winner;
+  return b;}
+var LV={sig:'',at:0,busy:false,wait:0};
+function liveTick(){
+  var now=Date.now();if(LV.busy||now<LV.wait||!dbOn())return;
+  var on=isTable()&&M&&!(M.done&&now-M.end>WIN_SHOW+30000), old=ld(K_LIVE,''), k=on?liveKey():'', p;
+  var fail=function(){LV.wait=Date.now()+5000;}, end=function(){LV.busy=false;};
+  if(old&&old!==k){LV.busy=true;LV.sig='';dbTry('DELETE','live/'+old).then(function(){sv(K_LIVE,'');},fail).then(end);return;}
+  if(!on)return;
+  var b=liveBody(),sig=CFG.db+CFG.key+k+JSON.stringify(b);
+  if(sig===LV.sig&&now-LV.at<LIVE_BEAT)return;
+  b.ago=M.done?Math.max(0,now-M.end):0;b.ts={'.sv':'timestamp'};
+  LV.busy=true;sv(K_LIVE,k);
+  dbTry('PUT','live/'+k,b).then(function(){LV.sig=sig;LV.at=now;},fail).then(end);}
+
+/* ---------- Tisch: fertige 14/1-Partie als Spielbericht ablegen ----------
+   Alles läuft über eine Warteschlange auf dem Tablet: ohne WLAN wird später nachgereicht. */
+function repBody(){return {t:CFG.table||'',a:M.a,b:M.b,f:M.first,g:M.target,st:M.start,en:M.end,w:M.winner,sa:M.sc.A,sb:M.sc.B,ia:M.inn.A,ib:M.inn.B,ha:M.hs.A,hb:M.hs.B,
+  log:M.log.map(function(x){return [x.p==='A'?0:1,x.s,x.e,x.pts,x.a,x.b];})};}
+function repTrack(){
+  if(!isTable()||!dbOn()||!M||M.disc!=='14'||!M.id)return;
+  var rs=ld(K_RS,{}),q;
+  if(M.done){var b=repBody(),s=JSON.stringify(b);if(rs.id===M.id&&rs.sig===s)return;
+    q=ld(K_RQ,{});q[M.id]=b;sv(K_RQ,q);sv(K_RS,{id:M.id,sig:s});}
+  else if(rs.id===M.id){q=ld(K_RQ,{});q[M.id]=0;sv(K_RQ,q);sv(K_RS,{});}}   /* Ergebnis zurückgenommen */
+var RQ={busy:false,wait:0};
+function repSend(){
+  if(RQ.busy||Date.now()<RQ.wait||!dbOn())return;
+  var q=ld(K_RQ,{}),id=Object.keys(q)[0];if(!id)return;
+  var b=q[id],was=JSON.stringify(b),p={};
+  if(b&&Date.now()-b.en>REP_DAYS*864e5){delete q[id];sv(K_RQ,q);return;}
+  p['rep/'+id]=b||null;
+  p['repx/'+id]=b?{t:b.t,a:b.a,b:b.b,g:b.g,sa:b.sa,sb:b.sb,w:b.w,en:b.en,ts:{'.sv':'timestamp'}}:null;
+  RQ.busy=true;
+  dbTry('PATCH','',p).then(function(){var n=ld(K_RQ,{});if(JSON.stringify(n[id])===was){delete n[id];sv(K_RQ,n);}},function(){RQ.wait=Date.now()+8000;}).then(function(){RQ.busy=false;});}
+/* Spielberichte nach 14 Tagen löschen – gerechnet wird nur mit der Serverzeit */
+function repDrop(ids){var p={};ids.forEach(function(id){p['rep/'+id]=null;p['repx/'+id]=null;});return ids.length?dbTry('PATCH','',p):Promise.resolve();}
+function repOld(x){return !x||!(x.ts>srvNow()-REP_DAYS*864e5);}
+function repPurge(){if(SHOW||!dbOn())return Promise.resolve();
+  return syncClock().then(function(){return dbTry('GET','repx');}).then(function(o){o=o||{};return repDrop(Object.keys(o).filter(function(id){return repOld(o[id]);}));}).catch(function(){});}
+
+/* ---------- Gemeinsames für Laptop und Hauptbildschirm ---------- */
+var LP={live:{},tv:{all:false,sel:{},off:{}},ok:null,last:0,busy:false,ver:0,saving:0,es:null,esT:0,url:'',tab:'live',open:false,rep:null,repLast:0,doc:null,arm:'',q:'',day:'',tisch:''}, lpSig='';
+try{LP.open=sessionStorage.getItem('satz-laptop')==='1';}catch(e){}
+function lapOpen(){LP.open=true;try{sessionStorage.setItem('satz-laptop','1');}catch(e){}}
+function normTv(o){o=o||{};return {all:!!o.all,sel:o.sel||{},off:o.off||{}};}
+function shown(id){return LP.tv.all?!LP.tv.off[id]:!!LP.tv.sel[id];}
+function liveList(){var n=srvNow();
+  return Object.keys(LP.live).map(function(k){var x=Object.assign({},LP.live[k]);x.k=k;x.age=n-(x.ts||0);x.stale=!x.w&&x.age>LIVE_STALE;return x;})
+    .filter(function(x){return x.id&&/^[a-z0-9]+$/.test(x.id)&&DISC[x.d]&&x.age<LIVE_GONE&&!(x.w&&x.age+(+x.ago||0)>WIN_SHOW);})
+    .sort(function(a,b){return (parseInt(a.t,10)||999)-(parseInt(b.t,10)||999)||(String(a.k)<String(b.k)?-1:1);});}
+function tisch(t){return t?'Tisch '+esc(t):'ohne Tischnummer';}
+function goal(x){return x.d==='14'?'14/1 bis '+(+x.r):DISC[x.d]+' · bis '+(+x.r);}
+/* Daten holen: sofort bei Änderung (EventSource), zur Sicherheit alle 10 Sekunden */
+function liveFetch(done){
+  if(!dbOn()){done();return;}
+  var now=Date.now(),u=dbUrl('live');clockTick();
+  if(LP.url!==u){lapStop();LP.url=u;}
+  if((!LP.es||LP.es.readyState===2)&&now-LP.esT>5000){LP.esT=now;if(LP.es)LP.es.close();
+    try{LP.es=new EventSource(u);var hit=function(){LP.last=0;};LP.es.addEventListener('put',hit);LP.es.addEventListener('patch',hit);LP.es.onerror=function(){};
+      if(LP.es2)LP.es2.close();LP.es2=new EventSource(dbUrl('tv'));LP.es2.addEventListener('put',hit);LP.es2.addEventListener('patch',hit);LP.es2.onerror=function(){};}catch(e){}}
+  if(now-LP.last<10000||LP.busy){done();return;}
+  LP.last=now;LP.busy=true;var ver=LP.ver;
+  Promise.all([dbTry('GET','live'),dbTry('GET','tv')]).then(function(r){LP.live=r[0]||{};if(ver===LP.ver&&!LP.saving)LP.tv=normTv(r[1]);LP.ok=true;},function(){LP.ok=false;})
+    .then(function(){LP.busy=false;showSub();done();});}
+function lapStop(){[LP.es,LP.es2].forEach(function(e){if(e)try{e.close();}catch(x){}});LP.es=LP.es2=null;LP.esT=0;LP.url='';LP.live={};LP.rep=null;LP.doc=null;LP.ok=null;LP.last=0;LP.repLast=0;lpSig='';}
+
+/* ---------- Hauptbildschirm (#anzeige oder Link r=anzeige): liest nur ---------- */
+function showTick(){liveFetch(renderShow);}
+function nameSize(n,max){var l=String(n||'').length;return (l>15?Math.max(max*15/l,max*.5):max).toFixed(2);}
+function tile(x){
+  var is14=x.d==='14';
+  var side=function(p){var lo=p.toLowerCase(),n=x[lo],act=!x.w&&x.s===p,win=x.w===p;
+    return '<div class="tvh p'+lo+(act?' act':'')+(win?' win':'')+(x.w&&!win?' lost':'')+'"><div class="tvn" style="font-size:'+nameSize(n,5)+'em">'+esc(n)+'</div><div class="tvs'+(is14?' k':'')+'">'+(+x['s'+lo]||0)+'</div>'+
+      '<div class="tvi">'+(is14?'Aufn. <b>'+(+x['i'+lo]||0)+'</b> · HS <b>'+(+x['h'+lo]||0)+'</b> · GD <b>'+esc(x['g'+lo])+'</b>':'')+'</div>'+
+      '<div class="tvb">'+(win?'<span>🏆 Sieger</span>':act?'<span>🎱 '+(is14?'am Tisch'+(+x.c?' · Serie '+(+x.c):''):'stößt an')+'</span>':'')+'</div></div>';};
+  return '<div class="tile"><div class="tvt"><b>'+tisch(x.t)+'</b><span>'+goal(x)+'</span></div><div class="tvm">'+side('A')+side('B')+'</div></div>';}
+function renderShow(){if(!SHOW)return;
+  var L=liveList().filter(function(x){return shown(x.id);}),v=$('#view'),n=L.length,h='';
+  if(!dbOn())h='<div class="tvempty">Dieser Bildschirm ist noch nicht verbunden.<small>Bitte die Anzeige vom Laptop aus öffnen oder den Link „Anzeige“ aus dem Betreiber-Bereich verwenden.</small></div>';
+  else if(!n)h='<div class="tvempty">'+(LP.ok===false?'Keine Verbindung':LP.ok?'Zurzeit keine Begegnung':'Verbinde …')+'<small>'+(LP.ok===false?'Es geht automatisch weiter, sobald das WLAN wieder da ist.':'Ausgewählt wird am Laptop unter „Begegnungen übertragen“.')+'</small></div>';
+  else{var W0=v.clientWidth-20,H0=$('#scroll').clientHeight-$('footer.copy').offsetHeight-16,g=10,best={u:0};
+    for(var c=1;c<=n;c++){var r=Math.ceil(n/c),w=(W0-g*(c-1))/c,hh=(H0-g*(r-1))/r,u=Math.min(w/100,hh/46);if(u>best.u)best={u:u,c:c,h:hh,w:w};}
+    h='<div class="tvgrid" style="font-size:'+best.u.toFixed(2)+'px;grid-template-columns:repeat('+best.c+',1fr);grid-auto-rows:'+Math.floor(best.h)+'px;grid-gap:'+g+'px">'+L.map(tile).join('')+'</div>';}
+  if(h===lpSig)return;lpSig=h;v.innerHTML=h;}
+if(SHOW){document.body.classList.add('show');window.addEventListener('resize',function(){renderShow();});
+  var fs=$('#fsBtn'),de=document.documentElement;if(de.requestFullscreen){fs.hidden=false;fs.onclick=function(){de.requestFullscreen().catch(function(){});};document.addEventListener('fullscreenchange',function(){fs.hidden=!!document.fullscreenElement;setTimeout(renderShow,100);});}}
+
+/* ---------- Laptop: Auswahl ---------- */
+function tvSave(){LP.ver++;LP.saving++;
+  var ids={};liveList().forEach(function(x){ids[x.id]=1;});['sel','off'].forEach(function(k){var o={};Object.keys(LP.tv[k]).forEach(function(i){if(ids[i])o[i]=1;});LP.tv[k]=o;});
+  var b=LP.tv;svcWrite(function(){return dbTry('PUT','tv',b);}).catch(function(){toast('Auswahl nicht gespeichert – keine Verbindung.');}).then(function(){LP.saving--;LP.last=0;});renderLap();}
+function tvToggle(id){var on=shown(id),t=LP.tv;t=LP.tv={all:t.all,sel:Object.assign({},t.sel),off:Object.assign({},t.off)};
+  if(t.all){if(on)t.off[id]=1;else delete t.off[id];}else{if(on)delete t.sel[id];else t.sel[id]=1;}tvSave();}
+function lapTick(){if(!LP.open||!dbOn()){renderLap();return;}
+  liveFetch(renderLap);
+  var now=Date.now();if(LP.tab==='rep'&&!LP.doc&&now-LP.repLast>20000){LP.repLast=now;
+    dbTry('GET','repx').then(function(o){LP.rep=o||{};LP.repErr=false;},function(){LP.repErr=true;}).then(function(){if(LP.tab==='rep'&&!LP.doc)renderReps();});}
+  if(now-(LP.clean||0)>6*3600e3){LP.clean=now;repPurge().then(function(){LP.repLast=0;});
+    dbTry('GET','live').then(function(o){Object.keys(o||{}).forEach(function(k){if(SRV.at&&srvNow()-(o[k].ts||0)>12*3600e3)dbTry('DELETE','live/'+k).catch(function(){});});}).catch(function(){});}}
+function renderLap(){if(!isLap())return;var h='<div class="lap">';
+  if(!dbOn())h+='<div class="warnbox big">Dieser Laptop ist noch nicht verbunden. Bitte den Link „Laptop“ aus dem Betreiber-Bereich eines eingerichteten Geräts öffnen – oder das Logo 2 Sekunden drücken und Datenbank-Adresse und Hallen-Schlüssel eintragen.</div>';
+  else if(!LP.open)h+='<div class="tempty">🔒 Laptop-Seite<div class="hint">Begegnungen übertragen und Spielberichte drucken</div><button type="button" class="b3d" style="margin-top:18px;font-size:20px" data-act="lapUnlock">Mit Betreiber-Code öffnen</button></div>';
+  else if(LP.doc)return;
+  else{
+    h+='<div class="seg laptabs"><button type="button" class="segb txt'+(LP.tab==='live'?' on':'')+'" data-act="lapTab" data-v="live">📺 Begegnungen übertragen</button><button type="button" class="segb txt'+(LP.tab==='rep'?' on':'')+'" data-act="lapTab" data-v="rep">📋 Spielberichte 14/1</button></div>';
+    if(LP.tab==='live'){var L=liveList(),n=L.filter(function(x){return shown(x.id);}).length;
+      if(LP.ok===false)h+='<div class="warnbox big">⚠ Keine Verbindung – die Stände sind eventuell veraltet.</div>';
+      h+='<div class="panel"><h2>Hauptbildschirm</h2><div class="row"><button type="button" class="b3d orange" data-act="tvWin">📺 Anzeige-Fenster öffnen</button><button type="button" class="btn" data-act="tvLink">🔗 Link für ein anderes Gerät kopieren</button></div><div class="hint" style="margin-top:8px">Das Fenster auf den großen Bildschirm ziehen und dort „⛶ Vollbild“ anklicken. Hängt der Bildschirm an einem anderen Gerät, dort den Link öffnen.</div></div>';
+      h+='<div class="panel"><h2>Welche Begegnungen anzeigen?</h2><div class="row" style="margin-bottom:10px"><button type="button" class="'+(LP.tv.all?'b3d':'btn')+'" data-act="tvAll">Alle anzeigen</button><button type="button" class="btn" data-act="tvNone">Keine</button><span class="hint">'+n+' von '+L.length+' ausgewählt'+(LP.tv.all?' · neue Begegnungen kommen automatisch dazu':'')+'</span></div>';
+      h+=L.length?L.map(function(x){var on=shown(x.id);return '<button type="button" class="lrow'+(on?' on':'')+'" role="checkbox" aria-checked="'+on+'" data-act="tvSel" data-id="'+x.id+'"><span class="cb">'+(on?'✔':'')+'</span><span class="lt">'+tisch(x.t)+'<small>'+goal(x)+'</small></span><span class="ln">'+esc(x.a)+' – '+esc(x.b)+(x.w?'<small>🏆 beendet: '+esc(x.w==='A'?x.a:x.b)+' hat gewonnen</small>':x.stale?'<small class="st">⚠ Tablet meldet sich gerade nicht</small>':'')+'</span><span class="ls">'+(+x.sa||0)+' : '+(+x.sb||0)+'</span></button>';}).join(''):'<div class="hint" style="padding:18px 0;text-align:center;font-size:17px">'+(LP.ok===null?'Verbinde …':'Zurzeit läuft an keinem Tisch eine Begegnung.')+'</div>';
+      h+='</div>';}
+    else h+='<div class="panel"><h2>Spielberichte 14/1</h2><div class="row"><input id="rq" class="lf" type="text" placeholder="🔍 Spielername" autocomplete="off" value="'+esc(LP.q)+'"><select id="rday" class="lf"></select><select id="rtab" class="lf"></select></div><div id="repList" style="margin-top:10px"></div></div>';
+  }
+  h+='</div>';if(h===lpSig)return;lpSig=h;$('#view').innerHTML=h;if($('#repList'))renderReps();}
+function two(n){return (n<10?'0':'')+n;}
+function dDay(t){var d=new Date(t);return two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear();}
+function dTime(t){var d=new Date(t);return two(d.getHours())+':'+two(d.getMinutes());}
+function renderReps(){var box=$('#repList');if(!box)return;
+  var all=Object.keys(LP.rep||{}).filter(function(id){return /^[a-z0-9]+$/.test(id)&&!(SRV.at&&repOld(LP.rep[id]));}).map(function(id){var x=Object.assign({},LP.rep[id]);x.id=id;x.en=+x.en||+x.ts;return x;}).sort(function(a,b){return b.en-a.en;});
+  var opts=function(sel,cur,first,list){var s=$(sel);if(document.activeElement===s)return;s.innerHTML='<option value="">'+first+'</option>'+list.map(function(v){return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(sel==='#rtab'?'Tisch '+v:v)+'</option>';}).join('');};
+  var uniq=function(a){return a.filter(function(v,i){return v&&a.indexOf(v)===i;});};
+  opts('#rday',LP.day,'Alle Tage',uniq(all.map(function(x){return dDay(x.en);})));
+  opts('#rtab',LP.tisch,'Alle Tische',uniq(all.map(function(x){return String(x.t||'');})).sort(function(a,b){return a-b;}));
+  var q=cleanName(LP.q).toLowerCase();
+  var L=all.filter(function(x){return (!q||(x.a+' '+x.b).toLowerCase().indexOf(q)>=0)&&(!LP.day||dDay(x.en)===LP.day)&&(!LP.tisch||String(x.t)===LP.tisch);});
+  var h=LP.repErr?'<div class="warnbox">⚠ Keine Verbindung zur Datenbank.</div>':'';
+  h+=L.map(function(x){return '<div class="lrow rep"><span class="lt">'+dDay(x.en)+'<small>'+dTime(x.en)+' Uhr · '+tisch(x.t)+'</small></span><span class="ln">'+esc(x.a)+' – '+esc(x.b)+'<small>14/1 bis '+(+x.g)+'</small></span><span class="ls">'+(+x.sa)+' : '+(+x.sb)+'</span><button type="button" class="b3d" data-act="repOpen" data-id="'+x.id+'">🖨️ Ansehen &amp; drucken</button><button type="button" class="btn'+(LP.arm===x.id?' armed':'')+'" data-act="repDel" data-id="'+x.id+'">'+(LP.arm===x.id?'Wirklich löschen?':'🗑')+'</button></div>';}).join('');
+  if(!L.length)h+='<div class="hint" style="padding:18px 0;text-align:center;font-size:17px">'+(!LP.rep?'Lade …':all.length?'Keine Partie passt zur Suche.':'Noch keine Partie gespeichert. Jede beendete 14/1-Partie erscheint hier von selbst.')+'</div>';
+  h+='<div class="row" style="margin-top:12px;justify-content:space-between"><span class="hint">Spielberichte werden nach '+REP_DAYS+' Tagen automatisch gelöscht.</span>'+(all.length?'<button type="button" class="btn'+(LP.arm==='ALL'?' armed':'')+'" data-act="repDelAll">'+(LP.arm==='ALL'?'Wirklich ALLE löschen? Nochmals klicken':'🗑 Alle löschen')+'</button>':'')+'</div>';
+  if(box.innerHTML!==h)box.innerHTML=h;}
+
+/* ---------- Laptop: Spielberichtsbogen A4 ---------- */
+var ENDE={fehler:'Fehler',safety:'Safety',foul:'Foul',wechsel:'Wechsel','3foul':'3. Foul',anstoss:'Anstoßfoul',sieg:'Sieg'};
+function repRows(r){var rows=[],cur=null,f=r.f==='B'?1:0;
+  (r.log||[]).forEach(function(x){var p=+x[0]?1:0;if(!cur||cur[p]||p===f){cur=[null,null];rows.push(cur);}cur[p]=x;});return rows;}
+function repSheet(r){
+  var cell=function(x){return x?'<td>'+(+x[1])+'</td><td class="e">'+(ENDE[x[2]]||'')+'</td><td>'+(+x[3]>0?'+':'')+String(+x[3]).replace('-','−')+'</td><td class="s">'+(+x[+x[0]?5:4])+'</td>':'<td></td><td class="e"></td><td></td><td class="s"></td>';};
+  var cnt=function(p,k){return (r.log||[]).filter(function(x){return (+x[0]?1:0)===p&&k.indexOf(x[2])>=0;}).length;};
+  var mins=Math.max(0,Math.round((r.en-r.st)/60000)),dauer=mins>=60?Math.floor(mins/60)+' Std. '+mins%60+' Min.':mins+' Min.';
+  var sum=function(p){var l=p?'b':'a',i=+r['i'+l]||0,s=+r['s'+l]||0;return '<tr><td class="n">'+esc(r[l])+(r.w===(p?'B':'A')?' <b>(Sieger)</b>':'')+'</td><td><b>'+s+'</b></td><td>'+i+'</td><td>'+(+r['h'+l]||0)+'</td><td>'+(i?dec(s/i):'0,00')+'</td><td>'+cnt(p,['safety'])+'</td><td>'+cnt(p,['foul','3foul','anstoss'])+'</td></tr>';};
+  return '<div class="paper"><div class="ph"><div><div class="pt">Spielberichtsbogen</div><div class="ps">14/1 endlos · Ausspielziel '+(+r.g)+' Punkte</div></div><div class="plogo"><div class="hlogo">'+$('#logo .hlogo').innerHTML.replace(/logoStreak/g,'logoStreakP')+'</div><span>Version '+APP_VERSION+'</span></div></div>'+
+    '<table class="pm"><tr><td>Datum<b>'+dDay(r.en)+'</b></td><td>Beginn – Ende<b>'+dTime(r.st)+' – '+dTime(r.en)+' Uhr</b></td><td>Spieldauer<b>'+dauer+'</b></td><td>Tisch<b>'+(r.t?esc(r.t):'–')+'</b></td><td>Anstoß<b>'+esc(r.f==='B'?r.b:r.a)+'</b></td></tr></table>'+
+    '<table class="pl"><thead><tr><th rowspan="2" class="nr">Nr.</th><th colspan="4" class="pa">'+esc(r.a)+'</th><th colspan="4" class="pb">'+esc(r.b)+'</th></tr><tr><th>Serie</th><th>Ende</th><th>Punkte</th><th class="s">Stand</th><th>Serie</th><th>Ende</th><th>Punkte</th><th class="s">Stand</th></tr></thead><tbody>'+
+    repRows(r).map(function(x,i){return '<tr><td class="nr">'+(i+1)+'</td>'+cell(x[0])+cell(x[1])+'</tr>';}).join('')+'</tbody></table>'+
+    '<div class="pf"><table class="pl"><thead><tr><th class="n">Ergebnis</th><th>Punkte</th><th>Aufnahmen</th><th>Höchstserie</th><th>Durchschnitt</th><th>Safeties</th><th>Fouls</th></tr></thead><tbody>'+sum(0)+sum(1)+'</tbody></table>'+
+    '<div class="sig"><span>Unterschrift '+esc(r.a)+'</span><span>Unterschrift '+esc(r.b)+'</span></div><div class="pc">© 2026 E. Weidle · „Lass uns einen Satz spielen“</div></div></div>';}
+function repOpen(id){dbTry('GET','rep/'+id).then(function(r){
+    if(!r){toast('Dieser Bericht ist nicht mehr vorhanden.');LP.repLast=0;return;}
+    LP.doc=r;lpSig='';$('#view').innerHTML='<div class="lap"><div class="row noprint" style="margin-bottom:12px"><button type="button" class="b3d gray" data-act="repBack">◀ Zurück zur Liste</button><button type="button" class="b3d orange" data-act="repPrint">🖨️ Drucken</button><span class="hint">Im Druckfenster lässt sich auch „Als PDF speichern“ wählen.</span></div>'+repSheet(r)+'</div>';$('#scroll').scrollTop=0;
+  }).catch(function(){toast('Bericht konnte nicht geladen werden – keine Verbindung.');});}
+function repPrint(){var r=LP.doc;if(!r)return;var old=document.title,d=new Date(r.en);
+  document.title=('Spielbericht '+d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+' '+r.a+' - '+r.b).replace(/[\\\/:*?"<>|]/g,'');
+  var back=function(){document.title=old;window.removeEventListener('afterprint',back);};window.addEventListener('afterprint',back);window.print();}
+document.addEventListener('input',function(e){if(e.target.id==='rq'){LP.q=e.target.value;renderReps();}});
+document.addEventListener('change',function(e){if(e.target.id==='rday'){LP.day=e.target.value;e.target.blur();renderReps();}else if(e.target.id==='rtab'){LP.tisch=e.target.value;e.target.blur();renderReps();}});
+function copyTxt(t){var ok=function(){toast('Link kopiert.');},no=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,no);else no();}
+function lapAct(a,v,el){var id=el.dataset.id;
+  if(a==='lapTab'){LP.tab=v;LP.arm='';LP.repLast=0;renderLap();lapTick();}
+  else if(a==='lapUnlock')getPin().then(function(h){if(!h){openAdmin();return;}
+    $('#dlgbox').innerHTML='<h3>🔒 Betreiber-Code</h3><input id="p1" class="pin" type="password" inputmode="numeric" maxlength="8" style="width:100%;padding:10px;border:2px solid var(--felt);border-radius:10px"><div class="dlgnav"><button type="button" class="b3d gray" data-act="dlgClose">Abbrechen</button><button type="button" class="b3d" data-act="lapChk">Öffnen</button></div>';
+    $('#dlg').hidden=false;var i=$('#p1');i.focus();i.addEventListener('keydown',function(e){if(e.key==='Enter')$('[data-act=lapChk]').click();});});
+  else if(a==='lapChk')Promise.all([sha($('#p1').value),getPin()]).then(function(r){if(r[0]===r[1]){lapOpen();closeDlg();lapTick();renderLap();}else{toast('Falscher Code.');if($('#p1'))$('#p1').value='';}});
+  else if(a==='tvAll'){LP.tv={all:true,sel:{},off:{}};tvSave();}
+  else if(a==='tvNone'){LP.tv={all:false,sel:{},off:{}};tvSave();}
+  else if(a==='tvSel')tvToggle(id);
+  else if(a==='tvWin'){var w=null;try{w=window.open(location.href.replace(/#.*$/,'')+'#anzeige','satzAnzeige','popup=yes,width=1280,height=720');}catch(e){}toast(w?'Fenster auf den großen Bildschirm ziehen und dort „⛶ Vollbild“ anklicken.':'Der Browser hat das Fenster blockiert – bitte Pop-ups für diese Seite erlauben.');}
+  else if(a==='tvLink')copyTxt(setupLink('Anzeige'));
+  else if(a==='repOpen')repOpen(id);
+  else if(a==='repBack'){LP.doc=null;lpSig='';LP.repLast=0;renderLap();}
+  else if(a==='repPrint')repPrint();
+  else if(a==='repDel'||a==='repDelAll'){var key=a==='repDelAll'?'ALL':id;if(LP.arm!==key){LP.arm=key;renderReps();return;}LP.arm='';
+    var ids=key==='ALL'?Object.keys(LP.rep||{}):[id];
+    repDrop(ids).then(function(){ids.forEach(function(i){delete LP.rep[i];});renderReps();toast(key==='ALL'?'Alle Spielberichte gelöscht.':'Spielbericht gelöscht.');},function(){renderReps();toast('Nicht gelöscht – keine Verbindung.');});}
+}
+if(M&&!M.id){M.id=newId();sv(K_M,M);}
+setInterval(function(){if(SHOW)return;liveTick();repTrack();repSend();},1000);
+setTimeout(function(){if(isTable())repPurge();},40000);setInterval(function(){if(isTable())repPurge();},6*3600e3);
 
 /* =====================================================================
    Steuerung
    ===================================================================== */
 function closeDlg(){$('#dlg').hidden=true;$('#dlgbox').innerHTML='';nameCtx=null;W=null;adminOpen=false;adminArm='';adminEdit='';}
-var quitArm=0;
+var quitArm=0,rerAt=0;
 function render(){showSub();drawBar();
+  if(SHOW){renderShow();return;}if(isLap()){renderLap();return;}
   if(isTresen()){trSig='';renderTresen();return;}
   if(view==='setup')renderSetup();
   else if(view==='end')renderEnd();
@@ -3138,6 +3420,7 @@ document.addEventListener('click',function(e){
       if(M.fresh&&M.fresh.indexOf(old)>=0){dropName(old);M.fresh.splice(M.fresh.indexOf(old),1);}
       if(!hasName(n)){M.fresh=M.fresh||[];M.fresh.push(n);}useName(n);
       if(v==='A')M.a=n;else M.b=n;saveM();render();toast('Name geändert: '+esc(n));});return;}
+  if(isLap()&&/^(lap|tv|rep)/.test(a)){lapAct(a,v,el);return;}
   switch(a){
   /* Service und Speisekarte */
   case 'svcCall':callStart();break;
@@ -3174,7 +3457,7 @@ document.addEventListener('click',function(e){
   case 'pillDel':var j=+el.dataset.i;M.racks.splice(j,1);checkDone();saveM();closeDlg();view=M.done?'end':'game';render();toast('Spiel '+(j+1)+' gelöscht – Stand '+rackScore().A+' : '+rackScore().B);break;
   /* 14/1 */
   case 'w14':openW();break;
-  case 'rerack':rerack();break;
+  case 'rerack':if(Date.now()-rerAt<700)return;rerAt=Date.now();rerack(+v);break;
   case 'wRest':W.rest=+v;drawW();break;
   case 'wNext':if(M.sc[M.active]+wSunk()>=M.target){commit14('sieg');}else{W.step=2;drawW();}break;
   case 'wBack':W.step=W.step===3?2:1;drawW();break;
@@ -3192,8 +3475,8 @@ document.addEventListener('click',function(e){
   case 'new':SU.a='';SU.b='';saveSU();M=null;sv(K_M,null);view='setup';render();break;
   /* Betreiber */
   case 'pinSet':var p1=$('#p1').value,p2=$('#p2').value;if(!/^\d{4,8}$/.test(p1)){toast('Bitte 4 bis 8 Ziffern.');return;}if(p1!==p2){toast('Die beiden Eingaben sind verschieden.');return;}
-    sha(p1).then(function(h){setPin(h);renderAdmin();toast('Betreiber-Code festgelegt.');});break;
-  case 'pinChk':var pc=$('#p1').value;Promise.all([sha(pc),getPin()]).then(function(r){if(r[0]===r[1])renderAdmin();else{toast('Falscher Code.');$('#p1').value='';}});break;
+    sha(p1).then(function(h){setPin(h);lapOpen();renderAdmin();toast('Betreiber-Code festgelegt.');});break;
+  case 'pinChk':var pc=$('#p1').value;Promise.all([sha(pc),getPin()]).then(function(r){if(r[0]===r[1]){lapOpen();renderAdmin();}else{toast('Falscher Code.');$('#p1').value='';}});break;
   case 'aEdit':readAdminFields();adminEdit=el.dataset.id;adminArm='';renderAdmin();var ei=$('#aEditIn');if(ei)ei.focus();break;
   case 'aEditNo':adminEdit='';renderAdmin();break;
   case 'aEditOk':var nn=cleanName($('#aEditIn').value),oid=el.dataset.id;if(!nn){toast('Name fehlt.');return;}
@@ -3226,7 +3509,7 @@ function checkUpdate(){
   }).catch(function(){});}
 function tryUpdate(){
   if(!updVer)return;
-  var busy=(isTresen()?openCalls().length>0:(view==='game'&&M&&!M.done))||!$('#dlg').hidden||!!CALL||!$('#menu').hidden;
+  var busy=SHOW?false:isLap()?!!LP.doc||!$('#dlg').hidden:(isTresen()?openCalls().length>0:(view==='game'&&M&&!M.done))||!$('#dlg').hidden||!!CALL||!$('#menu').hidden;
   if(busy)return;
   toast('Neue Version '+esc(updVer)+' wird geladen …');
   setTimeout(function(){location.replace(location.href.replace(/[?#].*$/,'')+'?v='+updVer+location.hash);},1500);}
@@ -3234,8 +3517,8 @@ setInterval(checkUpdate,5*60*1000);setTimeout(checkUpdate,20000);
 setInterval(tryUpdate,30000);
 
 /* Start */
-purgeNames();if(!CFG.key&&window.crypto&&crypto.getRandomValues){CFG.key=newKey();saveCfg();}
-dbStart();render();if(view==='game'||isTresen())keepAwake();
+if(!SHOW)purgeNames();if(!SHOW&&!CFG.key&&window.crypto&&crypto.getRandomValues){CFG.key=newKey();saveCfg();}
+dbStart();render();if(view==='game'||isTresen()||SHOW)keepAwake();
 try{console.info(URHEBER+' · Version '+APP_VERSION);}catch(e){}
 </script>
 </body>
