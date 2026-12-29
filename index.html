@@ -5,7 +5,7 @@
   App, Programmcode, Texte, Logo und Gestaltung.
   Lizenz: Kostenlose Nutzung erlaubt. Weitergabe nur unverändert und mit diesem Hinweis. Verkauf und Veröffentlichung unter anderem Namen sind nicht erlaubt.
   Nutzung auf eigene Gefahr – ohne Gewähr.
-  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), entwickelt von E. Weidle (BV Q-Club e.V.)
+  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), 0.7 (29.12.2026, Balken verdeckt nichts mehr), entwickelt von E. Weidle (BV Q-Club e.V.)
   ================================================================
 -->
 <html lang="de" data-urheber="E. Weidle">
@@ -32,8 +32,8 @@
 }
 :root{color-scheme:light only}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;min-height:100vh;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden}
+body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
 input{-webkit-user-select:text;user-select:text}
 button,input{font:inherit;color:var(--ink);touch-action:manipulation}
 input{background:#fff;-webkit-text-fill-color:currentColor}
@@ -51,6 +51,8 @@ header{background:var(--felt);color:#fff;padding:8px 16px;box-shadow:0 2px 6px r
 .hlogo-in{display:block;height:100%;padding:3px 5px;box-sizing:border-box;background:var(--felt);border-radius:4px}
 .hlogo-svg{display:block;height:100%;width:auto;color:#fff}
 .appver{display:block;text-align:center;font-size:11px;letter-spacing:.03em;color:#d6e8df;margin-top:3px;white-space:nowrap}
+/* Nur dieser Bereich rollt; Kopf und Balken unten stehen fest und verdecken nichts */
+#scroll{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
 main{flex:1 0 auto;display:flex;flex-direction:column;padding:14px 16px}
 footer.copy{text-align:center;font-size:11px;color:var(--mute);padding:4px 12px 10px;flex:none}
 h2{font-size:15px;margin:0 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
@@ -190,12 +192,11 @@ table.bogen td.n{text-align:left}
 #toast button{border:0;border-radius:10px;background:var(--gold);color:#111;-webkit-text-fill-color:#111;font-weight:700;padding:10px 16px;font-size:18px;white-space:nowrap}
 
 /* Balken unten: Service rufen / Speisekarte */
-#bar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--felt-d);box-shadow:0 -2px 8px rgba(0,0,0,.25);padding:8px 12px;display:flex;height:80px;align-items:stretch}
+#bar{position:relative;flex:none;z-index:45;background:var(--felt-d);box-shadow:0 -2px 8px rgba(0,0,0,.25);padding:8px 12px;display:flex;height:80px;align-items:stretch}
 #bar[hidden]{display:none}
 #bar>*{margin:0 4px}
 #bar .b3d{flex:1 1 0;min-width:0;font-size:22px;padding:6px 14px;margin-bottom:3px;border-color:rgba(255,255,255,.35)}
 #bar .b3d.small{flex:0 0 auto;font-size:18px}
-body.hasbar{padding-bottom:80px}
 .svc{flex:1 1 0;min-width:0;border-radius:12px;color:#fff;-webkit-text-fill-color:#fff;font-weight:700;font-size:22px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 10px;overflow:hidden}
 .svc small{font-size:14px;font-weight:600}
 .svc.ruf{background:#b84a00}
@@ -234,6 +235,23 @@ body.hasbar{padding-bottom:80px}
 .nogap .nmrow>*+*,.nogap .nlist .it>*+*{margin-left:8px}
 .nogap .game>*+*,.nogap .mid14>*+*{margin-top:10px}
 
+/* Tablet quer: alles kompakter, damit es ohne Rollen über den Balken passt */
+@media (min-width:761px) and (max-height:840px){
+  header{padding:5px 16px}.hlogo{height:46px}
+  main{padding:8px 16px 4px}footer.copy{padding:2px 12px 3px;font-size:10px}
+  .panel{padding:8px 14px;margin-bottom:8px}h2{font-size:13px;margin-bottom:5px}
+  .disc{flex-direction:row;justify-content:center;padding:5px 6px}.disc svg{width:40px;height:40px}.nogap .disc>*{margin:0 4px}
+  .pbtn{min-height:52px;padding:5px 12px}.segb{min-height:44px;padding:3px 12px}
+  .startrow{margin:2px 0}.startrow .b3d{padding:10px 40px}
+  .board{min-height:220px}.half{padding:8px}.half .score{font-size:max(110px,min(17vw,170px))}
+  .half .pname{font-size:max(32px,min(4.4vw,48px))}
+  .hist{min-height:48px;padding:4px 10px}.ctrl .b3d{padding:8px 18px}.game{gap:8px}.nogap .game>*+*{margin-top:8px}
+  .p14{padding:6px 16px}.p14 .sc{font-size:max(70px,min(9vw,100px))}.p14 .pname{font-size:max(28px,min(3.8vw,42px))}
+  .mid14{padding:8px 14px;gap:6px}.nogap .mid14>*+*{margin-top:6px}.bigend{padding:14px 40px !important}
+  #scroll{scroll-padding-bottom:8px}
+}
+/* Start-Taste und Bedienreihe bleiben auch bei sehr niedrigen Bildschirmen sichtbar */
+.startrow,.game>.ctrl{position:-webkit-sticky;position:sticky;bottom:0;z-index:5;background:var(--bg)}
 @media (max-width:760px){
   #bar .b3d,.svc{font-size:16px}#bar .b3d.small{font-size:14px;padding:6px 8px}.svc small{font-size:12px}
   .tcard{display:block}.tcard .b3d{margin:12px 0 0;width:100%}
@@ -252,8 +270,10 @@ body.hasbar{padding-bottom:80px}
     <div class="hlogo-wrap" id="logo" title="Betreiber: Logo 2 Sekunden gedrückt halten"><div class="hlogo"><span class="hlogo-in"><svg class="hlogo-svg" viewBox="0 10 1516 505" role="img" aria-label="Logo E. Weidle" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logoStreak" gradientUnits="userSpaceOnUse" x1="690" y1="0" x2="1490" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".95"/><stop offset=".7" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity=".08"/></linearGradient></defs><ellipse cx="352" cy="263" rx="336" ry="240" stroke-width="12"/><ellipse cx="352" cy="263" rx="318" ry="224" stroke-width="5" opacity=".6"/><rect x="114" y="156" width="476" height="226" rx="24" stroke-width="5" opacity=".5"/><path d="M190 182 H245 V236 L318 180 L326 252 L268 318 V262 L188 316 Z" fill="currentColor" stroke-width="4"/><path d="M122 355 H278 L430 177 H580" stroke-width="14"/><path d="M415 254 C440 232 462 244 474 251 C490 260 508 262 524 246" stroke-width="11"/><path d="M350 316 C376 296 398 306 414 312 C432 319 456 322 480 306" stroke-width="11"/><g fill="url(#logoStreak)" stroke="none"><path d="M722 58 C828.74 47 1018.5 47 1315 56.5 C1018.5 69 828.74 69 722 58 Z"/><path d="M815 168 C919.94 157 1106.5 157 1398 166.5 C1106.5 179 919.94 179 815 168 Z"/><path d="M878 265 C987.62 254 1182.5 254 1487 263.5 C1182.5 276 987.62 276 878 265 Z"/><path d="M805 368 C909.58 357 1095.5 357 1386 366.5 C1095.5 379 909.58 379 805 368 Z"/><path d="M690 475 C796.56 464 986.0 464 1282 473.5 C986.0 486 796.56 486 690 475 Z"/></g></svg></span></div><span class="appver" id="appver"></span></div>
   </div>
 </header>
+<div id="scroll">
 <main id="view"></main>
 <footer class="copy">© 2026 E. Weidle · „Lass uns einen Satz spielen“ · Kostenlose Nutzung auf eigene Gefahr – ohne Gewähr.</footer>
+</div>
 <div id="menu" hidden></div>
 <div id="bar" hidden></div>
 <div id="dlg" class="dlg" hidden><div class="dlgbox" id="dlgbox"></div></div>
@@ -2562,7 +2582,7 @@ var qrcode = function() {
 <script>
 /* © 2026 E. Weidle – „Lass uns einen Satz spielen“. Urheber: E. Weidle (BV Q-Club e.V.). Weitergabe nur unverändert mit diesem Hinweis. */
 var URHEBER='© 2026 E. Weidle – Lass uns einen Satz spielen';
-var APP_VERSION='0.6', APP_DATE='29.12.2026';
+var APP_VERSION='0.7', APP_DATE='29.12.2026';
 var K_SU='satz-setup-v1', K_M='satz-match-v1', K_N='satz-names-v1', K_C='satz-cfg-v1';
 var KEEP_DAYS=90;   /* Namen, die 3 Monate nicht benutzt wurden, verschwinden automatisch */
 
@@ -3046,8 +3066,8 @@ function drawBar(){
 
 /* ---------- Speisekarte: liegt über dem Spiel, das darunter weiterläuft ---------- */
 function menuOpen(){if(!menuReady())return;var f=document.createElement('iframe');f.title='Speisekarte';f.src=CFG.menuUrl;
-  var m=$('#menu');m.innerHTML='';m.appendChild(f);m.hidden=false;document.body.style.overflow='hidden';drawBar();}
-function menuClose(){var m=$('#menu');m.hidden=true;m.innerHTML='';document.body.style.overflow='';drawBar();}
+  var m=$('#menu');m.innerHTML='';m.appendChild(f);m.hidden=false;drawBar();}
+function menuClose(){var m=$('#menu');m.hidden=true;m.innerHTML='';drawBar();}
 
 /* ---------- Tresen ---------- */
 var TR={calls:{},ok:null,off:0,done:{},es:null,url:'',last:0,beat:0,ring:0,seen:{},busy:false}, trSig='';
