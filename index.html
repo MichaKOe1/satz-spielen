@@ -5,7 +5,7 @@
   App, Programmcode, Texte, Logo und Gestaltung.
   Lizenz: Kostenlose Nutzung erlaubt. Weitergabe nur unverändert und mit diesem Hinweis. Verkauf und Veröffentlichung unter anderem Namen sind nicht erlaubt.
   Nutzung auf eigene Gefahr – ohne Gewähr.
-  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), 0.7 (29.12.2026, Balken verdeckt nichts mehr), 0.8 (29.12.2026, 14/1 „Tisch ist leer“, Begegnungen übertragen, Hauptbildschirm, Spielberichte drucken), 0.9 (29.12.2026, 14/1 zählt nur bis zum Ausspielziel), 0.10 (29.12.2026, Hauptbildschirm als übersichtliche Anzeigetafel), 1.0 (30.12.2026, Ergebnis-Seite und 14/1 passen über den unteren Balken), 1.1 (30.12.2026, 14/1: „Aufnahmen ansehen“, „Spielbogen komplett“ mit Druckwunsch an den Laptop, Hinweis zum Aufsetzen), entwickelt von E. Weidle (BV Q-Club e.V.)
+  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), 0.7 (29.12.2026, Balken verdeckt nichts mehr), 0.8 (29.12.2026, 14/1 „Tisch ist leer“, Begegnungen übertragen, Hauptbildschirm, Spielberichte drucken), 0.9 (29.12.2026, 14/1 zählt nur bis zum Ausspielziel), 0.10 (29.12.2026, Hauptbildschirm als übersichtliche Anzeigetafel), 1.0 (30.12.2026, Ergebnis-Seite und 14/1 passen über den unteren Balken), 1.1 (30.12.2026, 14/1: „Aufnahmen ansehen“, „Spielbogen komplett“ mit Druckwunsch an den Laptop, Hinweis zum Aufsetzen), 1.2 (30.12.2026, Geräte ohne Datenbank drucken den Spielbogen selbst), entwickelt von E. Weidle (BV Q-Club e.V.)
   ================================================================
 -->
 <html lang="de" data-urheber="E. Weidle">
@@ -344,6 +344,10 @@ body.show footer.copy{color:#b4cbc0;font-size:13px;padding:0 12px 10px}
 .bxf{flex:none;display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-bottom:3px}.bxf .b3d{font-size:20px;padding:12px 20px}.bxf>*+*{margin-left:12px}
 .wsh{background:var(--felt-l);border:1px solid #9cc9ad;color:var(--felt);border-radius:12px;padding:10px 16px;font-size:19px;font-weight:700}.wsh.wait{background:#fff3e8;border-color:#f0cfb6;color:var(--warn)}
 @media (max-width:760px){.bt{font-size:15px}.bt .c0{width:34px}.bt .c1{width:46px}.bt .st{font-size:17px}.bt th{font-size:12px}.bt tr:first-child th{font-size:16px}.bxk span,.wsh{font-size:14px}}
+.prl{display:flex;align-items:center}.prl .b3d{flex:none;margin-right:14px}.prl .hint{max-width:420px}
+#wishBox{min-width:0}.bxf>.b3d{flex:none}
+@media (max-width:760px){.prl{display:block}.prl .hint{font-size:12px;margin-top:8px}.bxf .b3d{font-size:17px;padding:10px 14px}}
+#pr{display:none}
 /* Laptop: Druckwünsche */
 .lrow.wish{border-color:#e0b03a;background:#fff9e8}
 .wbad,#wcnt{background:#e0b03a;color:#14241d;-webkit-text-fill-color:#14241d;border-radius:20px;padding:3px 12px;font-weight:700;font-size:15px;display:inline-block}
@@ -366,6 +370,7 @@ body.show footer.copy{color:#b4cbc0;font-size:13px;padding:0 12px 10px}
 .pc{text-align:center;font-size:8pt;color:#555;margin-top:4mm}
 @page{size:A4 portrait;margin:10mm}
 @media print{
+  body.pr #scroll{display:none!important}body.pr #pr{display:block}
   header,footer.copy,#bar,#menu,#toast,#dlg,.noprint{display:none!important}
   html,body{height:auto;overflow:visible;background:#fff}
   body,#scroll,main{display:block;overflow:visible;padding:0}
@@ -389,6 +394,7 @@ body.show footer.copy{color:#b4cbc0;font-size:13px;padding:0 12px 10px}
 <div id="bar" hidden></div>
 <div id="dlg" class="dlg" hidden><div class="dlgbox" id="dlgbox"></div></div>
 <div id="toast" hidden></div>
+<div id="pr"></div>
 
 <script>/* QR-Code-Erzeugung: qrcode-generator 1.4.4 © 2009 Kazuhiko Arase, MIT-Lizenz (github.com/kazuhikoarase/qrcode-generator) */
 //---------------------------------------------------------------------
@@ -2693,7 +2699,7 @@ var qrcode = function() {
 <script>
 /* © 2026 E. Weidle – „Lass uns einen Satz spielen“. Urheber: E. Weidle (BV Q-Club e.V.). Weitergabe nur unverändert mit diesem Hinweis. */
 var URHEBER='© 2026 E. Weidle – Lass uns einen Satz spielen';
-var APP_VERSION='1.1', APP_DATE='30.12.2026';
+var APP_VERSION='1.2', APP_DATE='30.12.2026';
 var K_SU='satz-setup-v1', K_M='satz-match-v1', K_N='satz-names-v1', K_C='satz-cfg-v1';
 var KEEP_DAYS=90;   /* Namen, die 3 Monate nicht benutzt wurden, verschwinden automatisch */
 
@@ -2992,7 +2998,8 @@ function commit14(end,foul){
   toast((msg?msg+' ':'')+(M.done?'Ausspielziel erreicht.':'Jetzt am Tisch: '+esc(pn(M.active))),undo14);
 }
 /* Während der Partie: „Aufnahmen ansehen“ (neueste oben). Am Ende: „Spielbogen komplett“ mit Druckwunsch.
-   Gedruckt wird nur am Laptop – das Tablet schickt lediglich den Wunsch. */
+   Mit eingetragener Datenbank (Billardhalle) wird nur am Laptop gedruckt, das Tablet schickt lediglich den Wunsch –
+   auch bei WLAN-Ausfall. Ohne Datenbank (privates Gerät) druckt das Gerät selbst. */
 function bogenDlg(){
   var end=M.done,R=repRows({f:M.first,log:repBody().log}),n=R.length;
   var c=function(x,m){if(!x)return '<td class="'+m+'"></td><td></td><td></td>';
@@ -3005,9 +3012,12 @@ function bogenDlg(){
     '<div class="bxs"><table class="bt"><colgroup><col class="c0"><col class="c1"><col><col class="c1"><col class="c1"><col><col class="c1"></colgroup><thead><tr><th class="nr"></th><th colspan="3" class="pa">'+esc(M.a)+'</th><th colspan="3" class="pb">'+esc(M.b)+'</th></tr><tr><th class="nr">Nr.</th>'+k+k.replace('k1','k1 m')+'</tr></thead><tbody>'+
     (h.join('')||'<tr><td colspan="7" class="hint" style="padding:24px">Noch keine Aufnahme beendet.</td></tr>')+'</tbody></table></div>'+
     '<div class="bxf"><div id="wishBox"></div><button type="button" class="b3d" data-act="dlgClose">Schließen</button></div>';
+  $('#pr').innerHTML=ownPrint()?repSheet(repBody()):'';document.body.classList.toggle('pr',ownPrint());
   $('#dlg').hidden=false;wishDraw();}
+function ownPrint(){return !!(M&&M.done&&M.disc==='14'&&!dbOn()&&isTable());}
 function wishDraw(){var b=$('#wishBox');if(!b||!M)return;var h='';
   if(!M.done)h=M.log.length>9?'<span class="hint">Zum Blättern mit dem Finger schieben</span>':'';
+  else if(ownPrint())h='<div class="prl"><button type="button" class="b3d gold" data-act="ownPrint">🖨 Drucken</button><span class="hint">Bitte vor „Revanche“ oder „Neue Begegnung“ drucken – der Spielbogen wird nicht gespeichert.</span></div>';
   else if(dbOn()&&M.id&&M.disc==='14')h=!M.wish?'<button type="button" class="b3d gold" data-act="wish">🖨 Ausdruck wünschen</button>':
     (M.id in ld(K_RQ,{}))?'<div class="wsh wait">Wunsch wird gesendet …</div>':'<div class="wsh">✔ Wunsch gesendet – bitte bei der Spielleitung nachfragen</div>';
   if(b.innerHTML!==h&&b.getAttribute('data-h')!==h){b.setAttribute('data-h',h);b.innerHTML=h;}}
@@ -3464,9 +3474,10 @@ function repOpen(id){dbTry('GET','rep/'+id).then(function(r){
     if(!r){toast('Dieser Bericht ist nicht mehr vorhanden.');LP.repLast=0;return;}
     LP.doc=r;LP.docId=id;lpSig='';$('#view').innerHTML='<div class="lap"><div class="row noprint" style="margin-bottom:12px"><button type="button" class="b3d gray" data-act="repBack">◀ Zurück zur Liste</button><button type="button" class="b3d orange" data-act="repPrint">🖨️ Drucken</button><span class="hint">Im Druckfenster lässt sich auch „Als PDF speichern“ wählen.</span></div>'+repSheet(r)+'</div>';$('#scroll').scrollTop=0;
   }).catch(function(){toast('Bericht konnte nicht geladen werden – keine Verbindung.');});}
-function repPrint(){var r=LP.doc;if(!r)return;var old=document.title,d=new Date(r.en);
+function repPrint(){if(!LP.doc)return;printDoc(LP.doc);wishSet(LP.docId,'ok');}
+function printDoc(r){var old=document.title,d=new Date(r.en);
   document.title=('Spielbericht '+d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+' '+r.a+' - '+r.b).replace(/[\\\/:*?"<>|]/g,'');
-  var back=function(){document.title=old;window.removeEventListener('afterprint',back);};window.addEventListener('afterprint',back);window.print();wishSet(LP.docId,'ok');}
+  var back=function(){document.title=old;window.removeEventListener('afterprint',back);};window.addEventListener('afterprint',back);window.print();}
 document.addEventListener('input',function(e){if(e.target.id==='rq'){LP.q=e.target.value;renderReps();}});
 document.addEventListener('change',function(e){if(e.target.id==='rday'){LP.day=e.target.value;e.target.blur();renderReps();}else if(e.target.id==='rtab'){LP.tisch=e.target.value;e.target.blur();renderReps();}});
 function copyTxt(t){var ok=function(){toast('Link kopiert.');},no=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);};
@@ -3497,7 +3508,7 @@ setTimeout(function(){if(isTable())repPurge();},40000);setInterval(function(){if
 /* =====================================================================
    Steuerung
    ===================================================================== */
-function closeDlg(){$('#dlg').hidden=true;$('#dlgbox').classList.remove('bx');$('#dlgbox').innerHTML='';nameCtx=null;W=null;adminOpen=false;adminArm='';adminEdit='';}
+function closeDlg(){$('#dlg').hidden=true;$('#dlgbox').classList.remove('bx');$('#pr').innerHTML='';document.body.classList.remove('pr');$('#dlgbox').innerHTML='';nameCtx=null;W=null;adminOpen=false;adminArm='';adminEdit='';}
 var quitArm=0,rerAt=0;
 function render(){showSub();drawBar();
   if(SHOW){renderShow();return;}if(isLap()){renderLap();return;}
@@ -3563,6 +3574,7 @@ document.addEventListener('click',function(e){
   case 'undo14':undo14();break;
   case 'bogen':bogenDlg();break;
   case 'wish':wishSend();break;
+  case 'ownPrint':if(ownPrint())printDoc(repBody());break;
   /* Allgemein */
   case 'quit':if(Date.now()-quitArm>3000){quitArm=Date.now();el.classList.add('armed');el.textContent='Wirklich beenden? Nochmals tippen';setTimeout(function(){if(el.isConnected){el.classList.remove('armed');el.textContent='✕ Begegnung beenden';}},3000);return;}
     quitArm=0;M=null;sv(K_M,null);view='setup';render();break;
