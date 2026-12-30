@@ -5,7 +5,7 @@
   App, Programmcode, Texte, Logo und Gestaltung.
   Lizenz: Kostenlose Nutzung erlaubt. Weitergabe nur unverändert und mit diesem Hinweis. Verkauf und Veröffentlichung unter anderem Namen sind nicht erlaubt.
   Nutzung auf eigene Gefahr – ohne Gewähr.
-  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), 0.7 (29.12.2026, Balken verdeckt nichts mehr), 0.8 (29.12.2026, 14/1 „Tisch ist leer“, Begegnungen übertragen, Hauptbildschirm, Spielberichte drucken), 0.9 (29.12.2026, 14/1 zählt nur bis zum Ausspielziel), 0.10 (29.12.2026, Hauptbildschirm als übersichtliche Anzeigetafel), entwickelt von E. Weidle (BV Q-Club e.V.)
+  Versionen: 0.1 … 0.5 (18.12.2026, Prototyp), 0.6 (29.12.2026, Service-Ruf, Service-Tablet, Speisekarte, iOS 12), 0.7 (29.12.2026, Balken verdeckt nichts mehr), 0.8 (29.12.2026, 14/1 „Tisch ist leer“, Begegnungen übertragen, Hauptbildschirm, Spielberichte drucken), 0.9 (29.12.2026, 14/1 zählt nur bis zum Ausspielziel), 0.10 (29.12.2026, Hauptbildschirm als übersichtliche Anzeigetafel), 1.0 (30.12.2026, Ergebnis-Seite und 14/1 passen über den unteren Balken), 1.1 (30.12.2026, 14/1: „Aufnahmen ansehen“, „Spielbogen komplett“ mit Druckwunsch an den Laptop, Hinweis zum Aufsetzen), entwickelt von E. Weidle (BV Q-Club e.V.)
   ================================================================
 -->
 <html lang="de" data-urheber="E. Weidle">
@@ -118,6 +118,7 @@ h2{font-size:15px;margin:0 0 8px;color:var(--mute);text-transform:uppercase;lett
 .hist .hl{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
 .pill{border:0;border-radius:10px;min-width:48px;height:40px;padding:0 10px;font-weight:700;color:#fff;-webkit-text-fill-color:#fff;font-size:15px}
 .pill small{font-weight:500;opacity:.8;margin-right:4px}
+.hist.viel .pill{min-width:42px;padding:0 4px}.hist.viel .pill span{display:none}.hist.viel .pill small{margin:0;font-size:15px;font-weight:700;opacity:1}
 .pill.pa{background:var(--pa)}.pill.pb{background:var(--pb)}
 .ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
 .ctrl .b3d{font-size:18px}
@@ -191,6 +192,8 @@ table.bogen td.n{text-align:left}
 .winner .wn{font-size:max(30px,min(5vw,52px));font-weight:800;color:var(--felt)}
 .winner .res{font-size:max(40px,min(8vw,90px));font-weight:800;font-variant-numeric:tabular-nums}
 
+.endbtn{padding-top:4px}
+
 #toast{position:fixed;left:50%;top:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font-size:20px;font-weight:600;display:flex;gap:14px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:60;max-width:calc(100% - 24px)}
 #toast[hidden]{display:none}
 #toast button{border:0;border-radius:10px;background:var(--gold);color:#111;-webkit-text-fill-color:#111;font-weight:700;padding:10px 16px;font-size:18px;white-space:nowrap}
@@ -253,9 +256,23 @@ table.bogen td.n{text-align:left}
   .p14{padding:6px 16px}.p14 .sc{font-size:max(70px,min(9vw,100px))}.p14 .pname{font-size:max(28px,min(3.8vw,42px))}
   .mid14{padding:8px 14px;gap:6px}.nogap .mid14>*+*{margin-top:6px}.bigend{padding:14px 40px !important}
   #scroll{scroll-padding-bottom:8px}
+  .winner{padding:8px 14px}.winner .cup,.winner .wn{display:inline-block;vertical-align:middle;line-height:1.15}.winner .cup{font-size:44px;margin-right:12px}.winner .wn{font-size:46px;max-width:90%}
+  .winner .res{font-size:92px;line-height:1.05}.winner .hist{margin-top:6px !important}.winner table.bogen{margin-top:6px !important}
+  .endgrid{margin:6px 0 8px}.endgrid .b3d{padding:12px 10px}
+}
+@media (min-width:761px) and (max-height:775px){
+  .mid14{padding:5px 14px;gap:4px}.nogap .mid14>*+*{margin-top:4px}.mid14 .who{font-size:23px;line-height:1.2}.mid14 .tbl{line-height:1.2}.bigend{padding:10px 40px !important}
+  .p14{padding:4px 16px}.p14 .sc{font-size:72px}
+}
+@media (min-width:761px) and (max-height:725px){
+  header{padding:3px 16px}.hlogo{height:38px}main{padding:5px 16px 2px}
+  .mid14>.hint{display:none}.p14 .sc{font-size:58px}.p14 .pname{font-size:26px}
+  .winner .res{font-size:58px}.winner .wn{font-size:32px}.winner .cup{font-size:30px}
+  .panel{padding:5px 14px;margin-bottom:5px}.disc svg{width:32px;height:32px}.pbtn{min-height:46px}.segb{min-height:40px}.startrow .b3d{padding:7px 40px}
+  .board{min-height:170px}.half .score{font-size:110px;line-height:1}.half .pname{font-size:32px}.half{padding:4px}
 }
 /* Start-Taste und Bedienreihe bleiben auch bei sehr niedrigen Bildschirmen sichtbar */
-.startrow,.game>.ctrl{position:-webkit-sticky;position:sticky;bottom:0;z-index:5;background:var(--bg)}
+.startrow,.game>.ctrl,.endbtn{position:-webkit-sticky;position:sticky;bottom:0;z-index:5;background:var(--bg)}
 @media (max-width:760px){
   #bar .b3d,.svc{font-size:16px}#bar .b3d.small{font-size:14px;padding:6px 8px}.svc small{font-size:12px}
   .tcard{display:block}.tcard .b3d{margin:12px 0 0;width:100%}
@@ -264,7 +281,7 @@ table.bogen td.n{text-align:left}
   .numgrid{grid-template-columns:repeat(4,1fr)}
   .ttl h1{font-size:18px}
 }
-@media (orientation:portrait) and (max-width:900px){.board{grid-template-columns:1fr}}
+@media (orientation:portrait) and (max-width:900px){.board{grid-template-columns:1fr}.half{padding:8px}.half .score{font-size:130px;line-height:1}}
 /* Laptop-Seite */
 .lap{max-width:1100px;width:100%;margin:0 auto}
 .laptabs{margin-bottom:12px}
@@ -311,6 +328,26 @@ body.show footer.copy{color:#b4cbc0;font-size:13px;padding:0 12px 10px}
 .tvb{font-weight:700;line-height:1.3;background:#e0b03a;color:#14241d;border-radius:99px;white-space:nowrap;max-width:100%;box-sizing:border-box}
 .tvempty{margin:auto;text-align:center;color:#fff;font-size:44px;font-weight:700}
 .tvempty small{display:block;font-size:20px;font-weight:400;opacity:.8;margin-top:10px}
+
+/* 14/1: Aufnahmen ansehen / Spielbogen komplett */
+.dlgbox.bx{width:100%;max-width:980px;max-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:14px 18px;overflow:hidden}
+.bxk{flex:none;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.bxk h3{margin:0 12px 0 0;font-size:24px}.bxk span{color:var(--mute);font-size:17px}
+.bxs{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+.bt{width:100%;border-collapse:separate;border-spacing:0;font-size:21px;font-variant-numeric:tabular-nums;table-layout:fixed}
+.bt .c0{width:58px}.bt .c1{width:92px}
+.bt td,.bt th{padding:7px 4px;text-align:center;border-bottom:1px solid #e3e8e5;line-height:1.2}
+.bt th{position:-webkit-sticky;position:sticky;top:0;z-index:2;font-size:15px;background:var(--felt-l);color:#333}
+.bt tr:first-child th{height:44px;box-sizing:border-box;font-size:22px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt tr:nth-child(2) th{top:44px}.bt th.pa{background:var(--pa)}.bt th.pb{background:var(--pb)}
+.bt .nr{color:var(--mute);font-size:17px}.bt .st{font-weight:800;font-size:24px}.bt .m{border-left:3px solid #9db3a8}.bt .f{color:#b5341c;font-weight:700}
+.bt tbody tr:nth-child(even) td{background:#f6f9f7}.bt tbody tr.neu td{background:#fff3cf}
+.bxf{flex:none;display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-bottom:3px}.bxf .b3d{font-size:20px;padding:12px 20px}.bxf>*+*{margin-left:12px}
+.wsh{background:var(--felt-l);border:1px solid #9cc9ad;color:var(--felt);border-radius:12px;padding:10px 16px;font-size:19px;font-weight:700}.wsh.wait{background:#fff3e8;border-color:#f0cfb6;color:var(--warn)}
+@media (max-width:760px){.bt{font-size:15px}.bt .c0{width:34px}.bt .c1{width:46px}.bt .st{font-size:17px}.bt th{font-size:12px}.bt tr:first-child th{font-size:16px}.bxk span,.wsh{font-size:14px}}
+/* Laptop: Druckwünsche */
+.lrow.wish{border-color:#e0b03a;background:#fff9e8}
+.wbad,#wcnt{background:#e0b03a;color:#14241d;-webkit-text-fill-color:#14241d;border-radius:20px;padding:3px 12px;font-weight:700;font-size:15px;display:inline-block}
+.wbad{margin-top:4px}#wcnt{margin-left:10px}#wcnt:empty{display:none}
 
 /* Spielberichtsbogen */
 .paper{background:#fff;border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.15);width:210mm;max-width:100%;margin:0 auto 20px;padding:12mm;color:#111;font-size:10.5pt;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2656,7 +2693,7 @@ var qrcode = function() {
 <script>
 /* © 2026 E. Weidle – „Lass uns einen Satz spielen“. Urheber: E. Weidle (BV Q-Club e.V.). Weitergabe nur unverändert mit diesem Hinweis. */
 var URHEBER='© 2026 E. Weidle – Lass uns einen Satz spielen';
-var APP_VERSION='0.10', APP_DATE='29.12.2026';
+var APP_VERSION='1.1', APP_DATE='30.12.2026';
 var K_SU='satz-setup-v1', K_M='satz-match-v1', K_N='satz-names-v1', K_C='satz-cfg-v1';
 var KEEP_DAYS=90;   /* Namen, die 3 Monate nicht benutzt wurden, verschwinden automatisch */
 
@@ -2853,7 +2890,7 @@ function renderRack(){
       '<span class="tapnote">Spiel gewonnen? Hier tippen</span></button>';};
   var h='<div class="game"><div class="info"><span><b>'+DISC[M.disc]+'</b> · Ausspielziel <b>'+M.race+'</b> · '+BRK[M.brk]+'</span><span>Spiel <b>'+(n+1)+'</b></span></div>';
   h+='<div class="board">'+half('A')+half('B')+'</div>';
-  h+='<div class="hist"><span class="hl">Verlauf</span>'+(n?M.racks.map(function(w,i){return '<button type="button" class="pill p'+w.toLowerCase()+'" data-act="pill" data-i="'+i+'"><small>'+(i+1)+'.</small>'+esc(initials(pn(w)))+'</button>';}).join(''):'<span class="hint">Noch kein Spiel beendet. Jedes gewonnene Spiel erscheint hier – antippen zum Korrigieren.</span>')+'</div>';
+  h+='<div class="hist'+(n>12?' viel':'')+'"><span class="hl">Verlauf</span>'+(n?M.racks.map(function(w,i){return '<button type="button" class="pill p'+w.toLowerCase()+'" data-act="pill" data-i="'+i+'"><small>'+(i+1)+'.</small><span>'+esc(initials(pn(w)))+'</span></button>';}).join(''):'<span class="hint">Noch kein Spiel beendet. Jedes gewonnene Spiel erscheint hier – antippen zum Korrigieren.</span>')+'</div>';
   h+='<div class="ctrl"><button type="button" class="b3d gray" data-act="undo"'+(n?'':' disabled')+'>↶ Letztes Spiel zurücknehmen</button><button type="button" class="btn" data-act="quit">✕ Begegnung beenden</button></div></div>';
   $('#view').innerHTML=h;
 }
@@ -2879,7 +2916,7 @@ function pillDlg(i){var w=M.racks[i];
    ===================================================================== */
 var W=null; /* Eingabe-Assistent */
 function snap(){var c=JSON.parse(JSON.stringify(M));delete c.hist;M.hist.push(JSON.stringify(c));if(M.hist.length>400)M.hist.shift();}
-function undo14(){if(!M.hist.length)return;var h=M.hist,prev=JSON.parse(h.pop());prev.hist=h;if(!prev.id)prev.id=M.id;M=prev;saveM();view='game';render();toast('Letzte Eingabe zurückgenommen.');}
+function undo14(){if(!M.hist.length)return;if($('#wishBox'))closeDlg();var h=M.hist,prev=JSON.parse(h.pop());prev.hist=h;if(!prev.id)prev.id=M.id;M=prev;saveM();view='game';render();toast('Letzte Eingabe zurückgenommen.');}
 function gd(p){return M.inn[p]?dec(M.sc[p]/M.inn[p]):'0,00';}
 function render14(){
   var a=M.active;
@@ -2895,7 +2932,7 @@ function render14(){
      '<button type="button" class="b3d bigend" data-act="w14">Aufnahme beendet ▶</button>'+
      '<div class="hint">Erst tippen, wenn '+esc(pn(a))+' den Tisch verlässt (Fehler, Safety, Foul …). Die App fragt dann Schritt für Schritt.</div>'+
      '<div class="rer"><div class="rl">♻ Neu aufbauen – '+esc(pn(a))+' spielt weiter:</div><div class="rb"><button type="button" class="btn" data-act="rerack" data-v="1"><b>1 Kugel liegt noch</b><small>die anderen 14 aufbauen</small></button><button type="button" class="btn" data-act="rerack" data-v="0"><b>Tisch ist leer</b><small>alle 15 aufbauen</small></button></div></div></div>';
-  h+='<div class="ctrl"><button type="button" class="b3d gray" data-act="undo14"'+(M.hist.length?'':' disabled')+'>↶ Rückgängig</button><button type="button" class="btn" data-act="bogen">📋 Spielbogen</button><button type="button" class="btn" data-act="quit">✕ Begegnung beenden</button></div></div>';
+  h+='<div class="ctrl"><button type="button" class="b3d gray" data-act="undo14"'+(M.hist.length?'':' disabled')+'>↶ Rückgängig</button><button type="button" class="btn" data-act="bogen">📋 Aufnahmen ansehen</button><button type="button" class="btn" data-act="quit">✕ Begegnung beenden</button></div></div>';
   $('#view').innerHTML=h;
 }
 function rerack(rest){   /* rest = 1: eine Kugel liegt noch · rest = 0: Tisch ist leer */
@@ -2909,7 +2946,7 @@ function wRaw(){return M.cur+(M.table-W.rest);}
 function wSunk(){return Math.min(wRaw(),M.target-M.sc[M.active]);}   /* gezählt wird nur bis zum Ausspielziel */
 function drawW(){var p=M.active,b='';
   if(W.step===1){
-    b='<div class="steps">Schritt 1 von 2</div><h3>Wie viele Kugeln liegen noch auf dem Tisch?</h3><div class="hint">Nur Objektkugeln zählen, ohne weiße Kugel.</div><div class="numgrid">';
+    b='<div class="steps">Schritt 1 von 2</div><h3>Wie viele Kugeln liegen noch auf dem Tisch?</h3><div class="hint">Nur Objektkugeln zählen, ohne weiße Kugel.</div><div class="warnbox" style="font-size:18px;line-height:1.35;padding:10px 14px">⚠ Bei Foul oder Safety gefallene Kugel zuerst wieder aufsetzen, dann zählen.</div><div class="numgrid">';
     for(var i=0;i<=M.table;i++)b+='<button type="button" class="'+(W.rest===i?'on':'')+'" data-act="wRest" data-v="'+i+'">'+i+'</button>';
     var s=wSunk();
     b+='</div><div class="calc">'+esc(pn(p))+' hat in dieser Aufnahme <b>'+wRaw()+'</b> Kugel'+(wRaw()===1?'':'n')+' gesenkt → Stand <b>'+(M.sc[p]+s)+'</b></div>';
@@ -2954,12 +2991,27 @@ function commit14(end,foul){
   closeDlg();if(M.done)view='end';render();
   toast((msg?msg+' ':'')+(M.done?'Ausspielziel erreicht.':'Jetzt am Tisch: '+esc(pn(M.active))),undo14);
 }
+/* Während der Partie: „Aufnahmen ansehen“ (neueste oben). Am Ende: „Spielbogen komplett“ mit Druckwunsch.
+   Gedruckt wird nur am Laptop – das Tablet schickt lediglich den Wunsch. */
 function bogenDlg(){
-  var E={fehler:'Fehler',safety:'Safety',foul:'Foul',wechsel:'Wechsel','3foul':'3. Foul',anstoss:'Anstoßfoul',sieg:'Sieg'};
-  var r=M.log.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td class="n">'+esc(pn(x.p))+'</td><td>'+x.s+'</td><td>'+E[x.e]+'</td><td>'+(x.pts>0?'+':'')+x.pts+'</td><td><b>'+x.a+'</b></td><td><b>'+x.b+'</b></td></tr>';}).join('');
-  $('#dlgbox').innerHTML='<h3>📋 Spielbogen</h3><table class="bogen"><tr><th>Nr.</th><th class="n">Spieler</th><th>Serie</th><th>Ende</th><th>Punkte</th><th>'+esc(initials(M.a))+'</th><th>'+esc(initials(M.b))+'</th></tr>'+(r||'<tr><td colspan="7" class="hint">Noch keine Aufnahme.</td></tr>')+'</table>'+
-    '<div class="dlgnav"><span></span><button type="button" class="b3d" data-act="dlgClose">Schließen</button></div>';
-  $('#dlg').hidden=false;}
+  var end=M.done,R=repRows({f:M.first,log:repBody().log}),n=R.length;
+  var c=function(x,m){if(!x)return '<td class="'+m+'"></td><td></td><td></td>';
+    var d=x[3]-x[1],t=(x[2]==='sieg'?'🏆 ':'')+(ENDE[x[2]]||'')+(d<0?' −'+(-d):'');
+    return '<td class="'+m+'">'+x[1]+'</td><td'+(d<0?' class="f"':'')+'>'+t+'</td><td class="st">'+String(x[x[0]?5:4]).replace('-','−')+'</td>';};
+  var h=R.map(function(x,i){return '<tr'+(!end&&i===n-1?' class="neu"':'')+'><td class="nr">'+(i+1)+'.</td>'+c(x[0],'')+c(x[1],'m')+'</tr>';});if(!end)h.reverse();
+  var k='<th class="k1">Serie</th><th>Ende</th><th class="k1">Stand</th>';
+  $('#toast').hidden=true;$('#dlgbox').classList.add('bx');
+  $('#dlgbox').innerHTML='<div class="bxk"><h3>📋 '+(end?'Spielbogen komplett':'Aufnahmen ansehen')+'</h3><span>'+(end?'14/1 bis '+M.target+' · '+n+' Aufnahme'+(n===1?'':'n'):n?'Neueste Aufnahme steht oben':'')+'</span></div>'+
+    '<div class="bxs"><table class="bt"><colgroup><col class="c0"><col class="c1"><col><col class="c1"><col class="c1"><col><col class="c1"></colgroup><thead><tr><th class="nr"></th><th colspan="3" class="pa">'+esc(M.a)+'</th><th colspan="3" class="pb">'+esc(M.b)+'</th></tr><tr><th class="nr">Nr.</th>'+k+k.replace('k1','k1 m')+'</tr></thead><tbody>'+
+    (h.join('')||'<tr><td colspan="7" class="hint" style="padding:24px">Noch keine Aufnahme beendet.</td></tr>')+'</tbody></table></div>'+
+    '<div class="bxf"><div id="wishBox"></div><button type="button" class="b3d" data-act="dlgClose">Schließen</button></div>';
+  $('#dlg').hidden=false;wishDraw();}
+function wishDraw(){var b=$('#wishBox');if(!b||!M)return;var h='';
+  if(!M.done)h=M.log.length>9?'<span class="hint">Zum Blättern mit dem Finger schieben</span>':'';
+  else if(dbOn()&&M.id&&M.disc==='14')h=!M.wish?'<button type="button" class="b3d gold" data-act="wish">🖨 Ausdruck wünschen</button>':
+    (M.id in ld(K_RQ,{}))?'<div class="wsh wait">Wunsch wird gesendet …</div>':'<div class="wsh">✔ Wunsch gesendet – bitte bei der Spielleitung nachfragen</div>';
+  if(b.innerHTML!==h&&b.getAttribute('data-h')!==h){b.setAttribute('data-h',h);b.innerHTML=h;}}
+function wishSend(){if(!M||!M.done||M.wish||!dbOn())return;M.wish=1;saveM();wishDraw();}
 
 /* =====================================================================
    Ergebnis
@@ -2970,11 +3022,11 @@ function renderEnd(){
     h+='<table class="bogen" style="margin-top:12px;max-width:520px;margin-left:auto;margin-right:auto"><tr><th class="n">Spieler</th><th>Punkte</th><th>Aufn.</th><th>HS</th><th>GD</th></tr>'+
       ['A','B'].map(function(p){return '<tr><td class="n">'+esc(pn(p))+'</td><td><b>'+M.sc[p]+'</b></td><td>'+M.inn[p]+'</td><td>'+M.hs[p]+'</td><td>'+gd(p)+'</td></tr>';}).join('')+'</table>';}
   else{var s=rackScore();h+='<div class="res">'+s.A+' : '+s.B+'</div><div class="hint">'+esc(M.a)+' – '+esc(M.b)+' · '+DISC[M.disc]+' · Ausspielziel '+M.race+'</div>';
-    h+='<div class="hist" style="justify-content:center;margin-top:12px;border:0">'+M.racks.map(function(x,i){return '<button type="button" class="pill p'+x.toLowerCase()+'" data-act="pill" data-i="'+i+'"><small>'+(i+1)+'.</small>'+esc(initials(pn(x)))+'</button>';}).join('')+'</div>';}
+    h+='<div class="hist'+(M.racks.length>12?' viel':'')+'" style="justify-content:center;margin-top:12px;border:0">'+M.racks.map(function(x,i){return '<button type="button" class="pill p'+x.toLowerCase()+'" data-act="pill" data-i="'+i+'"><small>'+(i+1)+'.</small><span>'+esc(initials(pn(x)))+'</span></button>';}).join('')+'</div>';}
   var mins=Math.round(((M.end||Date.now())-M.start)/60000);
   h+='<div class="hint" style="margin-top:8px">Spieldauer: '+(mins>=60?Math.floor(mins/60)+' Std. '+(mins%60)+' Min.':mins+' Min.')+'</div></div>';
-  h+='<div class="endgrid" style="margin-top:14px"><button type="button" class="b3d" data-act="again">🔁 Revanche<br><small>gleiche Spieler &amp; Einstellungen</small></button><button type="button" class="b3d orange" data-act="new">＋ Neue Begegnung</button></div>';
-  h+='<div class="ctrl"><button type="button" class="b3d gray" data-act="'+(M.disc==='14'?'undo14':'undo')+'">↶ Letzte Eingabe zurücknehmen</button>'+(M.disc==='14'?'<button type="button" class="btn" data-act="bogen">📋 Spielbogen</button>':'')+'</div></div>';
+  h+='<div class="endbtn"><div class="endgrid"><button type="button" class="b3d" data-act="again">🔁 Revanche<br><small>gleiche Spieler &amp; Einstellungen</small></button><button type="button" class="b3d orange" data-act="new">＋ Neue Begegnung</button></div>';
+  h+='<div class="ctrl"><button type="button" class="b3d gray" data-act="'+(M.disc==='14'?'undo14':'undo')+'">↶ Letzte Eingabe zurücknehmen</button>'+(M.disc==='14'?'<button type="button" class="btn" data-act="bogen">📋 Spielbogen komplett</button>':'')+'</div></div></div>';
   $('#view').innerHTML=h;
 }
 
@@ -3207,7 +3259,7 @@ setInterval(svcTick,500);setInterval(function(){pullOpts(false);},60000);
    Übertragung, Laptop-Seite und Hauptbildschirm (ab 0.8)  ·  © 2026 E. Weidle
    Ablage: …/live/<Tisch>  = laufende Begegnung (Tablet schreibt, ts = Serverzeit)
            …/tv            = Auswahl für den Hauptbildschirm {all, sel, off} (Laptop schreibt)
-           …/repx/<Partie> = Kurzeintrag für die Liste der Spielberichte
+           …/repx/<Partie> = Kurzeintrag für die Liste der Spielberichte (pw = Druckwunsch vom Tisch, ws = Entscheidung am Laptop: ok|ab)
            …/rep/<Partie>  = Spielbericht 14/1 mit allen Aufnahmen
            …/clk           = Hilfswert zum Abgleich mit der Serverzeit
    ===================================================================== */
@@ -3244,8 +3296,8 @@ function liveTick(){
 
 /* ---------- Tisch: fertige 14/1-Partie als Spielbericht ablegen ----------
    Alles läuft über eine Warteschlange auf dem Tablet: ohne WLAN wird später nachgereicht. */
-function repBody(){return {t:CFG.table||'',a:M.a,b:M.b,f:M.first,g:M.target,st:M.start,en:M.end,w:M.winner,sa:M.sc.A,sb:M.sc.B,ia:M.inn.A,ib:M.inn.B,ha:M.hs.A,hb:M.hs.B,
-  log:M.log.map(function(x){return [x.p==='A'?0:1,x.s,x.e,x.pts,x.a,x.b];})};}
+function repBody(){var o={t:CFG.table||'',a:M.a,b:M.b,f:M.first,g:M.target,st:M.start,en:M.end,w:M.winner,sa:M.sc.A,sb:M.sc.B,ia:M.inn.A,ib:M.inn.B,ha:M.hs.A,hb:M.hs.B,
+  log:M.log.map(function(x){return [x.p==='A'?0:1,x.s,x.e,x.pts,x.a,x.b];})};if(M.wish)o.pw=1;return o;}
 function repTrack(){
   if(!isTable()||!dbOn()||!M||M.disc!=='14'||!M.id)return;
   var rs=ld(K_RS,{}),q;
@@ -3259,7 +3311,7 @@ function repSend(){
   var b=q[id],was=JSON.stringify(b),p={};
   if(b&&Date.now()-b.en>REP_DAYS*864e5){delete q[id];sv(K_RQ,q);return;}
   p['rep/'+id]=b||null;
-  p['repx/'+id]=b?{t:b.t,a:b.a,b:b.b,g:b.g,sa:b.sa,sb:b.sb,w:b.w,en:b.en,ts:{'.sv':'timestamp'}}:null;
+  p['repx/'+id]=b?{t:b.t,a:b.a,b:b.b,g:b.g,sa:b.sa,sb:b.sb,w:b.w,en:b.en,pw:b.pw||null,ts:{'.sv':'timestamp'}}:null;
   RQ.busy=true;
   dbTry('PATCH','',p).then(function(){var n=ld(K_RQ,{});if(JSON.stringify(n[id])===was){delete n[id];sv(K_RQ,n);}},function(){RQ.wait=Date.now()+8000;}).then(function(){RQ.busy=false;});}
 /* Spielberichte nach 14 Tagen löschen – gerechnet wird nur mit der Serverzeit */
@@ -3351,8 +3403,8 @@ function tvToggle(id){var on=shown(id),t=LP.tv;t=LP.tv={all:t.all,sel:Object.ass
   if(t.all){if(on)t.off[id]=1;else delete t.off[id];}else{if(on)delete t.sel[id];else t.sel[id]=1;}tvSave();}
 function lapTick(){if(!LP.open||!dbOn()){renderLap();return;}
   liveFetch(renderLap);
-  var now=Date.now();if(LP.tab==='rep'&&!LP.doc&&now-LP.repLast>20000){LP.repLast=now;
-    dbTry('GET','repx').then(function(o){LP.rep=o||{};LP.repErr=false;},function(){LP.repErr=true;}).then(function(){if(LP.tab==='rep'&&!LP.doc)renderReps();});}
+  var now=Date.now();if(!LP.doc&&now-LP.repLast>20000){LP.repLast=now;
+    dbTry('GET','repx').then(function(o){LP.rep=o||{};LP.repErr=false;},function(){LP.repErr=true;}).then(function(){if(LP.tab==='rep'&&!LP.doc)renderReps();wishCount();});}
   if(now-(LP.clean||0)>6*3600e3){LP.clean=now;repPurge().then(function(){LP.repLast=0;});
     dbTry('GET','live').then(function(o){Object.keys(o||{}).forEach(function(k){if(SRV.at&&srvNow()-(o[k].ts||0)>12*3600e3)dbTry('DELETE','live/'+k).catch(function(){});});}).catch(function(){});}}
 function renderLap(){if(!isLap())return;var h='<div class="lap">';
@@ -3360,21 +3412,27 @@ function renderLap(){if(!isLap())return;var h='<div class="lap">';
   else if(!LP.open)h+='<div class="tempty">🔒 Laptop-Seite<div class="hint">Begegnungen übertragen und Spielberichte drucken</div><button type="button" class="b3d" style="margin-top:18px;font-size:20px" data-act="lapUnlock">Mit Betreiber-Code öffnen</button></div>';
   else if(LP.doc)return;
   else{
-    h+='<div class="seg laptabs"><button type="button" class="segb txt'+(LP.tab==='live'?' on':'')+'" data-act="lapTab" data-v="live">📺 Begegnungen übertragen</button><button type="button" class="segb txt'+(LP.tab==='rep'?' on':'')+'" data-act="lapTab" data-v="rep">📋 Spielberichte 14/1</button></div>';
+    h+='<div class="seg laptabs"><button type="button" class="segb txt'+(LP.tab==='live'?' on':'')+'" data-act="lapTab" data-v="live">📺 Begegnungen übertragen</button><button type="button" class="segb txt'+(LP.tab==='rep'?' on':'')+'" data-act="lapTab" data-v="rep">📋 Spielberichte 14/1<span id="wcnt"></span></button></div>';
     if(LP.tab==='live'){var L=liveList(),n=L.filter(function(x){return shown(x.id);}).length;
       if(LP.ok===false)h+='<div class="warnbox big">⚠ Keine Verbindung – die Stände sind eventuell veraltet.</div>';
       h+='<div class="panel"><h2>Hauptbildschirm</h2><div class="row"><button type="button" class="b3d orange" data-act="tvWin">📺 Anzeige-Fenster öffnen</button><button type="button" class="btn" data-act="tvLink">🔗 Link für ein anderes Gerät kopieren</button></div><div class="hint" style="margin-top:8px">Das Fenster auf den großen Bildschirm ziehen und dort „⛶ Vollbild“ anklicken. Hängt der Bildschirm an einem anderen Gerät, dort den Link öffnen.</div></div>';
       h+='<div class="panel"><h2>Welche Begegnungen anzeigen?</h2><div class="row" style="margin-bottom:10px"><button type="button" class="'+(LP.tv.all?'b3d':'btn')+'" data-act="tvAll">Alle anzeigen</button><button type="button" class="btn" data-act="tvNone">Keine</button><span class="hint">'+n+' von '+L.length+' ausgewählt'+(LP.tv.all?' · neue Begegnungen kommen automatisch dazu':'')+'</span></div>';
       h+=L.length?L.map(function(x){var on=shown(x.id);return '<button type="button" class="lrow'+(on?' on':'')+'" role="checkbox" aria-checked="'+on+'" data-act="tvSel" data-id="'+x.id+'"><span class="cb">'+(on?'✔':'')+'</span><span class="lt">'+tisch(x.t)+'<small>'+goal(x)+'</small></span><span class="ln">'+esc(x.a)+' – '+esc(x.b)+(x.w?'<small>🏆 beendet: '+esc(x.w==='A'?x.a:x.b)+' hat gewonnen</small>':x.stale?'<small class="st">⚠ Tablet meldet sich gerade nicht</small>':'')+'</span><span class="ls">'+(+x.sa||0)+' : '+(+x.sb||0)+'</span></button>';}).join(''):'<div class="hint" style="padding:18px 0;text-align:center;font-size:17px">'+(LP.ok===null?'Verbinde …':'Zurzeit läuft an keinem Tisch eine Begegnung.')+'</div>';
       h+='</div>';}
-    else h+='<div class="panel"><h2>Spielberichte 14/1</h2><div class="row"><input id="rq" class="lf" type="text" placeholder="🔍 Spielername" autocomplete="off" value="'+esc(LP.q)+'"><select id="rday" class="lf"></select><select id="rtab" class="lf"></select></div><div id="repList" style="margin-top:10px"></div></div>';
+    else h+='<div class="panel"><h2>Spielberichte 14/1</h2><div class="row"><input id="rq" class="lf" type="text" placeholder="🔍 Spielername" autocomplete="off"><select id="rday" class="lf"></select><select id="rtab" class="lf"></select></div><div id="repList" style="margin-top:10px"></div></div>';
   }
-  h+='</div>';if(h===lpSig)return;lpSig=h;$('#view').innerHTML=h;if($('#repList'))renderReps();}
+  h+='</div>';if(h===lpSig)return;lpSig=h;$('#view').innerHTML=h;if($('#rq'))$('#rq').value=LP.q;if($('#repList'))renderReps();wishCount();}
+/* Druckwünsche von den Tischen */
+function wishOpen(x){return !!(x&&x.pw&&!x.ws&&!(SRV.at&&repOld(x)));}
+function wishCount(){var e=$('#wcnt');if(!e)return;var n=Object.keys(LP.rep||{}).filter(function(i){return wishOpen(LP.rep[i]);}).length,t=n?n+(n===1?' Druckwunsch':' Druckwünsche'):'';if(e.textContent!==t)e.textContent=t;}
+function wishSet(id,v){var x=(LP.rep||{})[id];if(!wishOpen(x))return;
+  x.ws=v;renderReps();wishCount();
+  dbTry('PATCH','repx/'+id,{ws:v}).then(function(){if(v==='ab')toast('Druckwunsch abgelehnt.');},function(){delete x.ws;renderReps();wishCount();toast('Nicht gespeichert – keine Verbindung.');});}
 function two(n){return (n<10?'0':'')+n;}
 function dDay(t){var d=new Date(t);return two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear();}
 function dTime(t){var d=new Date(t);return two(d.getHours())+':'+two(d.getMinutes());}
 function renderReps(){var box=$('#repList');if(!box)return;
-  var all=Object.keys(LP.rep||{}).filter(function(id){return /^[a-z0-9]+$/.test(id)&&!(SRV.at&&repOld(LP.rep[id]));}).map(function(id){var x=Object.assign({},LP.rep[id]);x.id=id;x.en=+x.en||+x.ts;return x;}).sort(function(a,b){return b.en-a.en;});
+  var all=Object.keys(LP.rep||{}).filter(function(id){return /^[a-z0-9]+$/.test(id)&&!(SRV.at&&repOld(LP.rep[id]));}).map(function(id){var x=Object.assign({},LP.rep[id]);x.id=id;x.en=+x.en||+x.ts;return x;}).sort(function(a,b){return (wishOpen(b)?1:0)-(wishOpen(a)?1:0)||b.en-a.en;});
   var opts=function(sel,cur,first,list){var s=$(sel);if(document.activeElement===s)return;s.innerHTML='<option value="">'+first+'</option>'+list.map(function(v){return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(sel==='#rtab'?'Tisch '+v:v)+'</option>';}).join('');};
   var uniq=function(a){return a.filter(function(v,i){return v&&a.indexOf(v)===i;});};
   opts('#rday',LP.day,'Alle Tage',uniq(all.map(function(x){return dDay(x.en);})));
@@ -3382,7 +3440,7 @@ function renderReps(){var box=$('#repList');if(!box)return;
   var q=cleanName(LP.q).toLowerCase();
   var L=all.filter(function(x){return (!q||(x.a+' '+x.b).toLowerCase().indexOf(q)>=0)&&(!LP.day||dDay(x.en)===LP.day)&&(!LP.tisch||String(x.t)===LP.tisch);});
   var h=LP.repErr?'<div class="warnbox">⚠ Keine Verbindung zur Datenbank.</div>':'';
-  h+=L.map(function(x){return '<div class="lrow rep"><span class="lt">'+dDay(x.en)+'<small>'+dTime(x.en)+' Uhr · '+tisch(x.t)+'</small></span><span class="ln">'+esc(x.a)+' – '+esc(x.b)+'<small>14/1 bis '+(+x.g)+'</small></span><span class="ls">'+(+x.sa)+' : '+(+x.sb)+'</span><button type="button" class="b3d" data-act="repOpen" data-id="'+x.id+'">🖨️ Ansehen &amp; drucken</button><button type="button" class="btn'+(LP.arm===x.id?' armed':'')+'" data-act="repDel" data-id="'+x.id+'">'+(LP.arm===x.id?'Wirklich löschen?':'🗑')+'</button></div>';}).join('');
+  h+=L.map(function(x){var wo=wishOpen(x);return '<div class="lrow rep'+(wo?' wish':'')+'"><span class="lt">'+dDay(x.en)+'<small>'+dTime(x.en)+' Uhr · '+tisch(x.t)+'</small></span><span class="ln">'+esc(x.a)+' – '+esc(x.b)+'<small>14/1 bis '+(+x.g)+(x.pw&&x.ws?' · Druckwunsch '+(x.ws==='ab'?'abgelehnt':'erledigt'):'')+'</small>'+(wo?'<span class="wbad">🖨 Ausdruck gewünscht</span>':'')+'</span><span class="ls">'+(+x.sa)+' : '+(+x.sb)+'</span><button type="button" class="b3d'+(wo?' orange':'')+'" data-act="repOpen" data-id="'+x.id+'">🖨️ Ansehen &amp; drucken</button>'+(wo?'<button type="button" class="btn" data-act="repNo" data-id="'+x.id+'">✕ Ablehnen</button>':'')+'<button type="button" class="btn'+(LP.arm===x.id?' armed':'')+'" data-act="repDel" data-id="'+x.id+'">'+(LP.arm===x.id?'Wirklich löschen?':'🗑')+'</button></div>';}).join('');
   if(!L.length)h+='<div class="hint" style="padding:18px 0;text-align:center;font-size:17px">'+(!LP.rep?'Lade …':all.length?'Keine Partie passt zur Suche.':'Noch keine Partie gespeichert. Jede beendete 14/1-Partie erscheint hier von selbst.')+'</div>';
   h+='<div class="row" style="margin-top:12px;justify-content:space-between"><span class="hint">Spielberichte werden nach '+REP_DAYS+' Tagen automatisch gelöscht.</span>'+(all.length?'<button type="button" class="btn'+(LP.arm==='ALL'?' armed':'')+'" data-act="repDelAll">'+(LP.arm==='ALL'?'Wirklich ALLE löschen? Nochmals klicken':'🗑 Alle löschen')+'</button>':'')+'</div>';
   if(box.innerHTML!==h)box.innerHTML=h;}
@@ -3404,11 +3462,11 @@ function repSheet(r){
     '<div class="sig"><span>Unterschrift '+esc(r.a)+'</span><span>Unterschrift '+esc(r.b)+'</span></div><div class="pc">© 2026 E. Weidle · „Lass uns einen Satz spielen“</div></div></div>';}
 function repOpen(id){dbTry('GET','rep/'+id).then(function(r){
     if(!r){toast('Dieser Bericht ist nicht mehr vorhanden.');LP.repLast=0;return;}
-    LP.doc=r;lpSig='';$('#view').innerHTML='<div class="lap"><div class="row noprint" style="margin-bottom:12px"><button type="button" class="b3d gray" data-act="repBack">◀ Zurück zur Liste</button><button type="button" class="b3d orange" data-act="repPrint">🖨️ Drucken</button><span class="hint">Im Druckfenster lässt sich auch „Als PDF speichern“ wählen.</span></div>'+repSheet(r)+'</div>';$('#scroll').scrollTop=0;
+    LP.doc=r;LP.docId=id;lpSig='';$('#view').innerHTML='<div class="lap"><div class="row noprint" style="margin-bottom:12px"><button type="button" class="b3d gray" data-act="repBack">◀ Zurück zur Liste</button><button type="button" class="b3d orange" data-act="repPrint">🖨️ Drucken</button><span class="hint">Im Druckfenster lässt sich auch „Als PDF speichern“ wählen.</span></div>'+repSheet(r)+'</div>';$('#scroll').scrollTop=0;
   }).catch(function(){toast('Bericht konnte nicht geladen werden – keine Verbindung.');});}
 function repPrint(){var r=LP.doc;if(!r)return;var old=document.title,d=new Date(r.en);
   document.title=('Spielbericht '+d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+' '+r.a+' - '+r.b).replace(/[\\\/:*?"<>|]/g,'');
-  var back=function(){document.title=old;window.removeEventListener('afterprint',back);};window.addEventListener('afterprint',back);window.print();}
+  var back=function(){document.title=old;window.removeEventListener('afterprint',back);};window.addEventListener('afterprint',back);window.print();wishSet(LP.docId,'ok');}
 document.addEventListener('input',function(e){if(e.target.id==='rq'){LP.q=e.target.value;renderReps();}});
 document.addEventListener('change',function(e){if(e.target.id==='rday'){LP.day=e.target.value;e.target.blur();renderReps();}else if(e.target.id==='rtab'){LP.tisch=e.target.value;e.target.blur();renderReps();}});
 function copyTxt(t){var ok=function(){toast('Link kopiert.');},no=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);};
@@ -3425,6 +3483,7 @@ function lapAct(a,v,el){var id=el.dataset.id;
   else if(a==='tvWin'){var w=null;try{w=window.open(location.href.replace(/#.*$/,'')+'#anzeige','satzAnzeige','popup=yes,width=1280,height=720');}catch(e){}toast(w?'Fenster auf den großen Bildschirm ziehen und dort „⛶ Vollbild“ anklicken.':'Der Browser hat das Fenster blockiert – bitte Pop-ups für diese Seite erlauben.');}
   else if(a==='tvLink')copyTxt(setupLink('Anzeige'));
   else if(a==='repOpen')repOpen(id);
+  else if(a==='repNo')wishSet(id,'ab');
   else if(a==='repBack'){LP.doc=null;lpSig='';LP.repLast=0;renderLap();}
   else if(a==='repPrint')repPrint();
   else if(a==='repDel'||a==='repDelAll'){var key=a==='repDelAll'?'ALL':id;if(LP.arm!==key){LP.arm=key;renderReps();return;}LP.arm='';
@@ -3432,13 +3491,13 @@ function lapAct(a,v,el){var id=el.dataset.id;
     repDrop(ids).then(function(){ids.forEach(function(i){delete LP.rep[i];});renderReps();toast(key==='ALL'?'Alle Spielberichte gelöscht.':'Spielbericht gelöscht.');},function(){renderReps();toast('Nicht gelöscht – keine Verbindung.');});}
 }
 if(M&&!M.id){M.id=newId();sv(K_M,M);}
-setInterval(function(){if(SHOW)return;liveTick();repTrack();repSend();},1000);
+setInterval(function(){if(SHOW)return;liveTick();repTrack();repSend();wishDraw();},1000);
 setTimeout(function(){if(isTable())repPurge();},40000);setInterval(function(){if(isTable())repPurge();},6*3600e3);
 
 /* =====================================================================
    Steuerung
    ===================================================================== */
-function closeDlg(){$('#dlg').hidden=true;$('#dlgbox').innerHTML='';nameCtx=null;W=null;adminOpen=false;adminArm='';adminEdit='';}
+function closeDlg(){$('#dlg').hidden=true;$('#dlgbox').classList.remove('bx');$('#dlgbox').innerHTML='';nameCtx=null;W=null;adminOpen=false;adminArm='';adminEdit='';}
 var quitArm=0,rerAt=0;
 function render(){showSub();drawBar();
   if(SHOW){renderShow();return;}if(isLap()){renderLap();return;}
@@ -3503,6 +3562,7 @@ document.addEventListener('click',function(e){
     saveM();closeDlg();render();toast('Jetzt am Tisch: '+esc(pn(M.active))+(M.open?' (Anstoß)':''),undo14);break;
   case 'undo14':undo14();break;
   case 'bogen':bogenDlg();break;
+  case 'wish':wishSend();break;
   /* Allgemein */
   case 'quit':if(Date.now()-quitArm>3000){quitArm=Date.now();el.classList.add('armed');el.textContent='Wirklich beenden? Nochmals tippen';setTimeout(function(){if(el.isConnected){el.classList.remove('armed');el.textContent='✕ Begegnung beenden';}},3000);return;}
     quitArm=0;M=null;sv(K_M,null);view='setup';render();break;
